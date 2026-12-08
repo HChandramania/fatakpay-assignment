@@ -96,3 +96,5 @@
 !/results/public/phase10_full_corpus_summary_v2.json
 
 !/cloud_app.py
+
+!/.gitattributes

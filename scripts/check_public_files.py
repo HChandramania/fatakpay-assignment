@@ -5,7 +5,7 @@ import argparse
 from pathlib import PurePosixPath
 import subprocess
 
-PUBLIC_ROOT = {"cloud_app.py",".gitignore", ".env.example", "AGENTS.md", "PRD.md", "TRD.md", "PROGRESS.md", "README.md",
+PUBLIC_ROOT = {".gitattributes","cloud_app.py",".gitignore", ".env.example", "AGENTS.md", "PRD.md", "TRD.md", "PROGRESS.md", "README.md",
                "AI_ML_Engineer_Assignment_Loan_Collection (2).md", "requirements.txt", "pytest.ini", "app.py", "Dockerfile", ".dockerignore", "requirements-report.txt"}
 PUBLIC_DOCS = {"PHASE_10_PERFORMANCE_REPORT.md", "PHASE_10_TECHNICAL_REPORT.md","DATASET_AUDIT.md", "ANNOTATION_GUIDELINES.md", "PHASE_1_REPORT.md", "ANNOTATION_ACCELERATION.md", "PHASE_1B_REPORT.md", "ANNOTATION_GUIDELINES_V2.md", "ANNOTATION_CONSISTENCY_AUDIT.md", "ANNOTATION_GUIDELINES_V3.md", "CORRECTIVE_IMPLEMENTATION_REPORT.md", "LLM_PROVIDER_SETUP.md", "LLM_EVALUATION_REPORT.md", "COMPARATIVE_EVALUATION_REPORT.md", "DEPLOYMENT_READINESS.md", "TECHNICAL_REPORT.md", "RELEASE_READINESS_REPORT.md", "PERFORMANCE_IMPROVEMENT_REPORT.md", "FINAL_COMPARATIVE_EVALUATION_REPORT.md", "FINAL_ASSIGNMENT_REQUIREMENTS_AUDIT.md"}
 
