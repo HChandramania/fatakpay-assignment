@@ -1,0 +1,73 @@
+{
+  "status": "complete",
+  "reason": null,
+  "private_calls_sent": 0,
+  "evaluation_cases": 25,
+  "completed_cases": 25,
+  "model": "openai/gpt-oss-20b",
+  "provider": "groq",
+  "benchmark_sha256": "0de89dffef9bd01230d4e064a4b4767b949c6eeb58d76c17db509d3b5ff3166c",
+  "methods": {
+    "llm": {
+      "agent_profanity": {
+        "support": {
+          "present": 3,
+          "absent": 22
+        },
+        "eligible": 25,
+        "scored": 16,
+        "coverage": 0.64,
+        "tp": 2,
+        "tn": 13,
+        "fp": 0,
+        "fn": 1,
+        "accuracy": 0.9375,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "abstentions": 9
+      },
+      "customer_profanity": {
+        "support": {
+          "absent": 23,
+          "present": 2
+        },
+        "eligible": 25,
+        "scored": 16,
+        "coverage": 0.64,
+        "tp": 2,
+        "tn": 14,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "abstentions": 9
+      },
+      "privacy_violation": {
+        "support": {
+          "absent": 14,
+          "present": 9
+        },
+        "eligible": 23,
+        "scored": 14,
+        "coverage": 0.6086956521739131,
+        "tp": 1,
+        "tn": 12,
+        "fp": 0,
+        "fn": 1,
+        "accuracy": 0.9285714285714286,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "abstentions": 9
+      }
+    }
+  },
+  "limitations": [
+    "Synthetic labels are authored expectations, not human-reviewed gold.",
+    "Unvalidated or unavailable predictions are excluded from semantic accuracy and reported explicitly.",
+    "No private data or held-out real calls were transmitted."
+  ]
+}

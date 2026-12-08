@@ -1,0 +1,217 @@
+{
+  "calls": 100,
+  "counts": {
+    "v3_regex": {
+      "agent_profanity": {
+        "present": 15,
+        "absent": 85,
+        "ambiguous": 0,
+        "unavailable": 0
+      },
+      "customer_profanity": {
+        "present": 15,
+        "absent": 85,
+        "ambiguous": 0,
+        "unavailable": 0
+      },
+      "privacy_violation": {
+        "present": 15,
+        "absent": 59,
+        "ambiguous": 26,
+        "unavailable": 0
+      }
+    },
+    "phase8_regex": {
+      "agent_profanity": {
+        "present": 15,
+        "absent": 85,
+        "ambiguous": 0,
+        "unavailable": 0
+      },
+      "customer_profanity": {
+        "present": 15,
+        "absent": 85,
+        "ambiguous": 0,
+        "unavailable": 0
+      },
+      "privacy_violation": {
+        "present": 15,
+        "absent": 58,
+        "ambiguous": 27,
+        "unavailable": 0
+      }
+    },
+    "v3_tfidf": {
+      "agent_profanity": {
+        "present": 0,
+        "absent": 100,
+        "ambiguous": 0,
+        "unavailable": 0
+      },
+      "customer_profanity": {
+        "present": 0,
+        "absent": 100,
+        "ambiguous": 0,
+        "unavailable": 0
+      },
+      "privacy_violation": {
+        "present": 10,
+        "absent": 47,
+        "ambiguous": 43,
+        "unavailable": 0
+      }
+    },
+    "phase8_embedding": {
+      "agent_profanity": {
+        "present": 9,
+        "absent": 91,
+        "ambiguous": 0,
+        "unavailable": 0
+      },
+      "customer_profanity": {
+        "present": 30,
+        "absent": 70,
+        "ambiguous": 0,
+        "unavailable": 0
+      },
+      "privacy_violation": {
+        "present": 12,
+        "absent": 66,
+        "ambiguous": 22,
+        "unavailable": 0
+      }
+    },
+    "selected_ml": {
+      "agent_profanity": {
+        "present": 15,
+        "absent": 85,
+        "ambiguous": 0,
+        "unavailable": 0
+      },
+      "customer_profanity": {
+        "present": 15,
+        "absent": 85,
+        "ambiguous": 0,
+        "unavailable": 0
+      },
+      "privacy_violation": {
+        "present": 91,
+        "absent": 3,
+        "ambiguous": 6,
+        "unavailable": 0
+      }
+    },
+    "phase10_detoxify": {
+      "agent_profanity": {
+        "present": 15,
+        "absent": 85,
+        "ambiguous": 0,
+        "unavailable": 0
+      },
+      "customer_profanity": {
+        "present": 15,
+        "absent": 85,
+        "ambiguous": 0,
+        "unavailable": 0
+      },
+      "privacy_violation": {
+        "present": 0,
+        "absent": 0,
+        "ambiguous": 0,
+        "unavailable": 100
+      }
+    },
+    "phase10_nli_privacy": {
+      "agent_profanity": {
+        "present": 0,
+        "absent": 0,
+        "ambiguous": 0,
+        "unavailable": 100
+      },
+      "customer_profanity": {
+        "present": 0,
+        "absent": 0,
+        "ambiguous": 0,
+        "unavailable": 100
+      },
+      "privacy_violation": {
+        "present": 91,
+        "absent": 3,
+        "ambiguous": 6,
+        "unavailable": 0
+      }
+    },
+    "llm": {
+      "agent_profanity": {
+        "present": 0,
+        "absent": 0,
+        "ambiguous": 0,
+        "unavailable": 100
+      },
+      "customer_profanity": {
+        "present": 0,
+        "absent": 0,
+        "ambiguous": 0,
+        "unavailable": 100
+      },
+      "privacy_violation": {
+        "present": 0,
+        "absent": 0,
+        "ambiguous": 0,
+        "unavailable": 100
+      }
+    }
+  },
+  "operational": {
+    "v3_regex": {
+      "runs": 100,
+      "median_ms": 0.4426499945111573,
+      "p95_ms": 1.4931000187061727,
+      "measured_serial_calls_per_second": 1768.0652102076401
+    },
+    "phase8_regex": {
+      "runs": 100,
+      "median_ms": 0.3630999999586493,
+      "p95_ms": 1.0074000456370413,
+      "measured_serial_calls_per_second": 1917.5492207464301
+    },
+    "v3_tfidf": {
+      "runs": 100,
+      "median_ms": 26.27009997377172,
+      "p95_ms": 82.62850000755861,
+      "measured_serial_calls_per_second": 30.397702567941607
+    },
+    "phase8_embedding": {
+      "runs": 100,
+      "median_ms": 453.6165999888908,
+      "p95_ms": 1347.1143000060692,
+      "measured_serial_calls_per_second": 1.763002087069177
+    },
+    "selected_ml": {
+      "runs": 100,
+      "median_ms": 8430.993599962676,
+      "p95_ms": 16876.064999960363,
+      "measured_serial_calls_per_second": 0.00697465007089821
+    },
+    "phase10_detoxify": {
+      "runs": 10,
+      "median_ms": 448.1826499977615,
+      "p95_ms": 940.0134999887086,
+      "measured_serial_calls_per_second": 1.9844461886286275
+    },
+    "phase10_nli_privacy": {
+      "runs": 10,
+      "median_ms": 5380.525799992029,
+      "p95_ms": 8113.180399988778,
+      "measured_serial_calls_per_second": 0.17012820659180725
+    }
+  },
+  "selected_ml_first_call_including_model_load_ms": 9216.248099983204,
+  "process_memory": {
+    "current_working_set_mb": 778.8,
+    "peak_working_set_mb": 1285.4,
+    "private_commit_mb": 1768.5
+  },
+  "private_external_calls": 0,
+  "interpretation": "Full corpus inference includes development calls; not evaluation accuracy."
+}

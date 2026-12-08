@@ -1,0 +1,4 @@
+[
+  {"speaker": "Agent", "text": "Hello. This is a synthetic example.", "stime": 0.0, "etime": 2.0},
+  {"speaker": "Customer", "text": "Hello.", "stime": 2.2, "etime": 3.0}
+]

@@ -1,0 +1,523 @@
+{
+  "started_at": "2026-12-07T16:49:59.723643+00:00",
+  "dataset": "independently_authored_synthetic_only",
+  "private_calls_sent": 0,
+  "accepted_v3_freeze_verified": true,
+  "challenge_count": 12,
+  "challenge_sha256": "543ae7ae93ee29fb25b6b083e953fec37d16767145dbaaa1412cb747835a28dc",
+  "prompt_sha256": "370df45ca381024d998ca4382b2ba8db2bc38fcfa71d07eede9b10ddcfa27039",
+  "schema_sha256": "af0623d2dc0e9a2cb2314086751020d1cb2bce4b13a715b20c5b74813bdce20d",
+  "phase6_code_sha256": {
+    "llm_runtime.py": "cffe3671daa7efe338a4d6c14d051cd8c3f39ffd35066972efb6fb847d7f6920",
+    "synthetic_challenges.py": "244ac2e565c56086e06dfee4543b15484f6d2ed2a1c981776643b5d6dfc25978",
+    "run_llm_phase6.py": "1cfa1f19baa98dac803ff4b7ff2f7062d17be64411b1331407b5a8e9ec07be2c"
+  },
+  "metrics": {
+    "rules": {
+      "agent_profanity": {
+        "test_support": {
+          "present": 1,
+          "absent": 11,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 12,
+        "scored": 1,
+        "abstained_or_unavailable": 11,
+        "tp": 0,
+        "tn": 1,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "both_classes_scored": false,
+        "coverage": 0.08333333333333333,
+        "abstentions": 0,
+        "unavailable": 11,
+        "errors": 0
+      },
+      "customer_profanity": {
+        "test_support": {
+          "present": 1,
+          "absent": 11,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 12,
+        "scored": 1,
+        "abstained_or_unavailable": 11,
+        "tp": 0,
+        "tn": 1,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "both_classes_scored": false,
+        "coverage": 0.08333333333333333,
+        "abstentions": 0,
+        "unavailable": 11,
+        "errors": 0
+      },
+      "privacy_violation": {
+        "test_support": {
+          "present": 4,
+          "absent": 7,
+          "ambiguous": 1,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 11,
+        "scored": 1,
+        "abstained_or_unavailable": 10,
+        "tp": 0,
+        "tn": 1,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "both_classes_scored": false,
+        "coverage": 0.09090909090909091,
+        "abstentions": 0,
+        "unavailable": 10,
+        "errors": 0
+      }
+    },
+    "ml": {
+      "agent_profanity": {
+        "test_support": {
+          "present": 1,
+          "absent": 11,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 12,
+        "scored": 1,
+        "abstained_or_unavailable": 11,
+        "tp": 0,
+        "tn": 1,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "both_classes_scored": false,
+        "coverage": 0.08333333333333333,
+        "abstentions": 0,
+        "unavailable": 11,
+        "errors": 0
+      },
+      "customer_profanity": {
+        "test_support": {
+          "present": 1,
+          "absent": 11,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 12,
+        "scored": 1,
+        "abstained_or_unavailable": 11,
+        "tp": 0,
+        "tn": 1,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "both_classes_scored": false,
+        "coverage": 0.08333333333333333,
+        "abstentions": 0,
+        "unavailable": 11,
+        "errors": 0
+      },
+      "privacy_violation": {
+        "test_support": {
+          "present": 4,
+          "absent": 7,
+          "ambiguous": 1,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 11,
+        "scored": 1,
+        "abstained_or_unavailable": 10,
+        "tp": 0,
+        "tn": 1,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "both_classes_scored": false,
+        "coverage": 0.09090909090909091,
+        "abstentions": 0,
+        "unavailable": 10,
+        "errors": 0
+      }
+    },
+    "llm": {
+      "agent_profanity": {
+        "test_support": {
+          "present": 1,
+          "absent": 11,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 12,
+        "scored": 0,
+        "abstained_or_unavailable": 12,
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": null,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "both_classes_scored": false,
+        "coverage": 0.0,
+        "abstentions": 0,
+        "unavailable": 11,
+        "errors": 1
+      },
+      "customer_profanity": {
+        "test_support": {
+          "present": 1,
+          "absent": 11,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 12,
+        "scored": 0,
+        "abstained_or_unavailable": 12,
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": null,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "both_classes_scored": false,
+        "coverage": 0.0,
+        "abstentions": 0,
+        "unavailable": 11,
+        "errors": 1
+      },
+      "privacy_violation": {
+        "test_support": {
+          "present": 4,
+          "absent": 7,
+          "ambiguous": 1,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 11,
+        "scored": 0,
+        "abstained_or_unavailable": 11,
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": null,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "both_classes_scored": false,
+        "coverage": 0.0,
+        "abstentions": 0,
+        "unavailable": 10,
+        "errors": 1
+      }
+    }
+  },
+  "comparison": {
+    "agent_profanity": {
+      "calls": 0,
+      "methods": {
+        "rules": {
+          "test_support": {
+            "present": 0,
+            "absent": 0,
+            "ambiguous": 0,
+            "unlabeled": 0,
+            "invalid": 0
+          },
+          "eligible": 0,
+          "scored": 0,
+          "abstained_or_unavailable": 0,
+          "tp": 0,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "accuracy": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "both_classes_scored": false,
+          "coverage": null,
+          "abstentions": 0,
+          "unavailable": 0,
+          "errors": 0
+        },
+        "ml": {
+          "test_support": {
+            "present": 0,
+            "absent": 0,
+            "ambiguous": 0,
+            "unlabeled": 0,
+            "invalid": 0
+          },
+          "eligible": 0,
+          "scored": 0,
+          "abstained_or_unavailable": 0,
+          "tp": 0,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "accuracy": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "both_classes_scored": false,
+          "coverage": null,
+          "abstentions": 0,
+          "unavailable": 0,
+          "errors": 0
+        },
+        "llm": {
+          "test_support": {
+            "present": 0,
+            "absent": 0,
+            "ambiguous": 0,
+            "unlabeled": 0,
+            "invalid": 0
+          },
+          "eligible": 0,
+          "scored": 0,
+          "abstained_or_unavailable": 0,
+          "tp": 0,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "accuracy": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "both_classes_scored": false,
+          "coverage": null,
+          "abstentions": 0,
+          "unavailable": 0,
+          "errors": 0
+        }
+      }
+    },
+    "customer_profanity": {
+      "calls": 0,
+      "methods": {
+        "rules": {
+          "test_support": {
+            "present": 0,
+            "absent": 0,
+            "ambiguous": 0,
+            "unlabeled": 0,
+            "invalid": 0
+          },
+          "eligible": 0,
+          "scored": 0,
+          "abstained_or_unavailable": 0,
+          "tp": 0,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "accuracy": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "both_classes_scored": false,
+          "coverage": null,
+          "abstentions": 0,
+          "unavailable": 0,
+          "errors": 0
+        },
+        "ml": {
+          "test_support": {
+            "present": 0,
+            "absent": 0,
+            "ambiguous": 0,
+            "unlabeled": 0,
+            "invalid": 0
+          },
+          "eligible": 0,
+          "scored": 0,
+          "abstained_or_unavailable": 0,
+          "tp": 0,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "accuracy": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "both_classes_scored": false,
+          "coverage": null,
+          "abstentions": 0,
+          "unavailable": 0,
+          "errors": 0
+        },
+        "llm": {
+          "test_support": {
+            "present": 0,
+            "absent": 0,
+            "ambiguous": 0,
+            "unlabeled": 0,
+            "invalid": 0
+          },
+          "eligible": 0,
+          "scored": 0,
+          "abstained_or_unavailable": 0,
+          "tp": 0,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "accuracy": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "both_classes_scored": false,
+          "coverage": null,
+          "abstentions": 0,
+          "unavailable": 0,
+          "errors": 0
+        }
+      }
+    },
+    "privacy_violation": {
+      "calls": 0,
+      "methods": {
+        "rules": {
+          "test_support": {
+            "present": 0,
+            "absent": 0,
+            "ambiguous": 0,
+            "unlabeled": 0,
+            "invalid": 0
+          },
+          "eligible": 0,
+          "scored": 0,
+          "abstained_or_unavailable": 0,
+          "tp": 0,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "accuracy": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "both_classes_scored": false,
+          "coverage": null,
+          "abstentions": 0,
+          "unavailable": 0,
+          "errors": 0
+        },
+        "ml": {
+          "test_support": {
+            "present": 0,
+            "absent": 0,
+            "ambiguous": 0,
+            "unlabeled": 0,
+            "invalid": 0
+          },
+          "eligible": 0,
+          "scored": 0,
+          "abstained_or_unavailable": 0,
+          "tp": 0,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "accuracy": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "both_classes_scored": false,
+          "coverage": null,
+          "abstentions": 0,
+          "unavailable": 0,
+          "errors": 0
+        },
+        "llm": {
+          "test_support": {
+            "present": 0,
+            "absent": 0,
+            "ambiguous": 0,
+            "unlabeled": 0,
+            "invalid": 0
+          },
+          "eligible": 0,
+          "scored": 0,
+          "abstained_or_unavailable": 0,
+          "tp": 0,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "accuracy": null,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "both_classes_scored": false,
+          "coverage": null,
+          "abstentions": 0,
+          "unavailable": 0,
+          "errors": 0
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Synthetic expectations are authored, not independent customer-call gold.",
+    "Real v3 holdout metrics must not be compared numerically with synthetic metrics.",
+    "Stopped batch at first LLM failure; remaining samples are not evaluated."
+  ],
+  "smoke": {
+    "status": "ok",
+    "mechanism": "json_schema_strict",
+    "verification": "Configured model listed; strict schema request accepted and response validated.",
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "attempts": 1,
+    "latency_ms": 997.0955000026152,
+    "usage": {
+      "prompt_tokens": 172,
+      "completion_tokens": 51,
+      "total_tokens": 223
+    },
+    "estimated_cost_usd": null
+  },
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "status": "incomplete",
+  "inference_calls": 1,
+  "actual_usage": {
+    "prompt_tokens": 1758,
+    "completion_tokens": 371,
+    "total_tokens": 2129
+  },
+  "measured_latency_ms": {
+    "category_only": 927.031499973964
+  },
+  "estimated_cost_usd": null
+}

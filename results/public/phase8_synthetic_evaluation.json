@@ -1,0 +1,380 @@
+{
+  "evaluation_design": "Independent frozen Phase 8 synthetic evaluation partition; no private calls",
+  "benchmark_sha256": "0de89dffef9bd01230d4e064a4b4767b949c6eeb58d76c17db509d3b5ff3166c",
+  "development_cases": 35,
+  "evaluation_cases": 25,
+  "class_support": {
+    "agent_profanity": {
+      "present": 3,
+      "absent": 22
+    },
+    "customer_profanity": {
+      "absent": 23,
+      "present": 2
+    },
+    "privacy_violation": {
+      "absent": 14,
+      "present": 9,
+      "ambiguous": 2
+    }
+  },
+  "methods": {
+    "v3_rules": {
+      "agent_profanity": {
+        "support": {
+          "present": 3,
+          "absent": 22
+        },
+        "eligible": 25,
+        "scored": 25,
+        "coverage": 1.0,
+        "tp": 1,
+        "tn": 21,
+        "fp": 1,
+        "fn": 2,
+        "accuracy": 0.88,
+        "precision": 0.5,
+        "recall": 0.3333333333333333,
+        "f1": 0.4,
+        "abstentions": 0
+      },
+      "customer_profanity": {
+        "support": {
+          "absent": 23,
+          "present": 2
+        },
+        "eligible": 25,
+        "scored": 25,
+        "coverage": 1.0,
+        "tp": 0,
+        "tn": 23,
+        "fp": 0,
+        "fn": 2,
+        "accuracy": 0.92,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "abstentions": 0
+      },
+      "privacy_violation": {
+        "support": {
+          "absent": 14,
+          "present": 9,
+          "ambiguous": 2
+        },
+        "eligible": 25,
+        "scored": 23,
+        "coverage": 0.92,
+        "tp": 7,
+        "tn": 14,
+        "fp": 0,
+        "fn": 2,
+        "accuracy": 0.9130434782608695,
+        "precision": 1.0,
+        "recall": 0.7777777777777778,
+        "f1": 0.8750000000000001,
+        "abstentions": 2
+      }
+    },
+    "phase8_rules": {
+      "agent_profanity": {
+        "support": {
+          "present": 3,
+          "absent": 22
+        },
+        "eligible": 25,
+        "scored": 25,
+        "coverage": 1.0,
+        "tp": 2,
+        "tn": 21,
+        "fp": 1,
+        "fn": 1,
+        "accuracy": 0.92,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "abstentions": 0
+      },
+      "customer_profanity": {
+        "support": {
+          "absent": 23,
+          "present": 2
+        },
+        "eligible": 25,
+        "scored": 25,
+        "coverage": 1.0,
+        "tp": 1,
+        "tn": 23,
+        "fp": 0,
+        "fn": 1,
+        "accuracy": 0.96,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "abstentions": 0
+      },
+      "privacy_violation": {
+        "support": {
+          "absent": 14,
+          "present": 9,
+          "ambiguous": 2
+        },
+        "eligible": 25,
+        "scored": 23,
+        "coverage": 0.92,
+        "tp": 7,
+        "tn": 14,
+        "fp": 0,
+        "fn": 2,
+        "accuracy": 0.9130434782608695,
+        "precision": 1.0,
+        "recall": 0.7777777777777778,
+        "f1": 0.8750000000000001,
+        "abstentions": 2
+      }
+    },
+    "v3_ml": {
+      "agent_profanity": {
+        "support": {
+          "present": 3,
+          "absent": 22
+        },
+        "eligible": 25,
+        "scored": 25,
+        "coverage": 1.0,
+        "tp": 0,
+        "tn": 22,
+        "fp": 0,
+        "fn": 3,
+        "accuracy": 0.88,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "abstentions": 0
+      },
+      "customer_profanity": {
+        "support": {
+          "absent": 23,
+          "present": 2
+        },
+        "eligible": 25,
+        "scored": 25,
+        "coverage": 1.0,
+        "tp": 0,
+        "tn": 23,
+        "fp": 0,
+        "fn": 2,
+        "accuracy": 0.92,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "abstentions": 0
+      },
+      "privacy_violation": {
+        "support": {
+          "absent": 14,
+          "present": 9,
+          "ambiguous": 2
+        },
+        "eligible": 25,
+        "scored": 24,
+        "coverage": 0.96,
+        "tp": 5,
+        "tn": 12,
+        "fp": 2,
+        "fn": 4,
+        "accuracy": 0.7083333333333334,
+        "precision": 0.7142857142857143,
+        "recall": 0.5555555555555556,
+        "f1": 0.6250000000000001,
+        "abstentions": 1
+      }
+    },
+    "llm": {
+      "agent_profanity": {
+        "support": {
+          "present": 3,
+          "absent": 22
+        },
+        "eligible": 25,
+        "scored": 16,
+        "coverage": 0.64,
+        "tp": 2,
+        "tn": 13,
+        "fp": 0,
+        "fn": 1,
+        "accuracy": 0.9375,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "abstentions": 9
+      },
+      "customer_profanity": {
+        "support": {
+          "absent": 23,
+          "present": 2
+        },
+        "eligible": 25,
+        "scored": 16,
+        "coverage": 0.64,
+        "tp": 2,
+        "tn": 14,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "abstentions": 9
+      },
+      "privacy_violation": {
+        "support": {
+          "absent": 14,
+          "present": 9,
+          "ambiguous": 2
+        },
+        "eligible": 25,
+        "scored": 14,
+        "coverage": 0.6086956521739131,
+        "tp": 1,
+        "tn": 12,
+        "fp": 0,
+        "fn": 1,
+        "accuracy": 0.9285714285714286,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "abstentions": 9
+      }
+    },
+    "phase8_embedding": {
+      "agent_profanity": {
+        "support": {
+          "present": 3,
+          "absent": 22
+        },
+        "eligible": 25,
+        "scored": 25,
+        "coverage": 1.0,
+        "tp": 0,
+        "tn": 21,
+        "fp": 1,
+        "fn": 3,
+        "accuracy": 0.84,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null,
+        "abstentions": 0
+      },
+      "customer_profanity": {
+        "support": {
+          "absent": 23,
+          "present": 2
+        },
+        "eligible": 25,
+        "scored": 25,
+        "coverage": 1.0,
+        "tp": 2,
+        "tn": 19,
+        "fp": 4,
+        "fn": 0,
+        "accuracy": 0.84,
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "f1": 0.5,
+        "abstentions": 0
+      },
+      "privacy_violation": {
+        "support": {
+          "absent": 14,
+          "present": 9,
+          "ambiguous": 2
+        },
+        "eligible": 25,
+        "scored": 25,
+        "coverage": 1.0,
+        "tp": 0,
+        "tn": 14,
+        "fp": 0,
+        "fn": 9,
+        "accuracy": 0.56,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "abstentions": 0
+      }
+    },
+    "phase8_toxicity": {
+      "agent_profanity": {
+        "support": {
+          "present": 3,
+          "absent": 22
+        },
+        "eligible": 25,
+        "scored": 25,
+        "coverage": 1.0,
+        "tp": 3,
+        "tn": 21,
+        "fp": 1,
+        "fn": 0,
+        "accuracy": 0.96,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571428571428571,
+        "abstentions": 0
+      },
+      "customer_profanity": {
+        "support": {
+          "absent": 23,
+          "present": 2
+        },
+        "eligible": 25,
+        "scored": 25,
+        "coverage": 1.0,
+        "tp": 1,
+        "tn": 23,
+        "fp": 0,
+        "fn": 1,
+        "accuracy": 0.96,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "abstentions": 0
+      }
+    }
+  },
+  "latency_ms": {
+    "v3_rules": {
+      "median": 0.06490002851933241,
+      "runs": 25
+    },
+    "phase8_rules": {
+      "median": 0.042600033339113,
+      "runs": 25
+    },
+    "v3_ml": {
+      "median": 10.48669998999685,
+      "runs": 25
+    },
+    "phase8_embedding": {
+      "median": 73.07760004187003,
+      "runs": 25
+    },
+    "phase8_toxicity": {
+      "median": 96.46249999059364,
+      "runs": 25
+    },
+    "llm": {
+      "median": null,
+      "runs": 25,
+      "coverage": "Provider validation coverage measured per endpoint"
+    }
+  },
+  "llm": "Release-r1 Groq synthetic run completed; 9 provider/validation failures are not negative detections",
+  "limitations": [
+    "Synthetic labels are independently authored expectations, not human-reviewed gold.",
+    "The v3 ML model remains weakly trained and may miss unseen polite or paraphrased abuse.",
+    "No private or held-out target label was used to author this benchmark."
+  ],
+  "toxicity_threshold": 0.75
+}

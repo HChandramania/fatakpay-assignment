@@ -1,0 +1,39 @@
+{
+  "public_candidates": 151,
+  "findings": {},
+  "model_artifacts": [
+    {
+      "artifact": "models/weak_tfidf_v2.joblib",
+      "bytes": 506941,
+      "word_features_summed": 2263,
+      "character_features_summed": 16573,
+      "word_features_containing_digits": 470,
+      "app_requires": false,
+      "needed_for_baseline_option": false,
+      "distribution_approval": "not provided; excluded from all public deployment contents",
+      "risk": "Learned vocabulary may retain private names/phrases; digit counts are candidates, not a privacy guarantee."
+    },
+    {
+      "artifact": "models/weak_tfidf_v3.joblib",
+      "bytes": 867045,
+      "word_features_summed": 4185,
+      "character_features_summed": 27977,
+      "word_features_containing_digits": 0,
+      "app_requires": false,
+      "needed_for_baseline_option": true,
+      "distribution_approval": "not provided; excluded from all public deployment contents",
+      "risk": "Learned vocabulary may retain private names/phrases; digit counts are candidates, not a privacy guarantee."
+    }
+  ],
+  "other_learned_models": [
+    {
+      "artifact": "models/phase8_embedding.joblib",
+      "bytes": 91406242,
+      "distribution_approval": "required; excluded from public package",
+      "selected_phase10_app_requires": false,
+      "risk": "Privately fitted coefficients and serialized encoder; no model contents exported."
+    }
+  ],
+  "private_models_in_package": false,
+  "checks": "Known credential values, artifact paths and record-level fields; not an exhaustive DLP certification."
+}
