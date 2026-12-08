@@ -1,0 +1,33 @@
+{
+  "started_at": "2026-12-07T16:48:11.740468+00:00",
+  "dataset": "independently_authored_synthetic_only",
+  "private_calls_sent": 0,
+  "accepted_v3_freeze_verified": true,
+  "challenge_count": 12,
+  "challenge_sha256": "543ae7ae93ee29fb25b6b083e953fec37d16767145dbaaa1412cb747835a28dc",
+  "prompt_sha256": "370df45ca381024d998ca4382b2ba8db2bc38fcfa71d07eede9b10ddcfa27039",
+  "schema_sha256": "af0623d2dc0e9a2cb2314086751020d1cb2bce4b13a715b20c5b74813bdce20d",
+  "phase6_code_sha256": {
+    "llm_runtime.py": "42176975c10e594d73d91d184c3f55198db5b5ddcdd440dda91edcf3cc8cfbf0",
+    "synthetic_challenges.py": "244ac2e565c56086e06dfee4543b15484f6d2ed2a1c981776643b5d6dfc25978",
+    "run_llm_phase6.py": "1cfa1f19baa98dac803ff4b7ff2f7062d17be64411b1331407b5a8e9ec07be2c"
+  },
+  "metrics": null,
+  "comparison": null,
+  "limitations": [
+    "Synthetic expectations are authored, not independent customer-call gold.",
+    "Real v3 holdout metrics must not be compared numerically with synthetic metrics."
+  ],
+  "smoke": {
+    "status": "unavailable",
+    "error": "MISSING_CREDENTIALS_OR_MODEL",
+    "attempts": 0,
+    "latency_ms": 0.008500006515532732,
+    "usage": {},
+    "estimated_cost_usd": null
+  },
+  "status": "blocked",
+  "inference_calls": 0,
+  "synthetic_evaluation": "not_run",
+  "streamlit": "pending successful LLM evaluation"
+}

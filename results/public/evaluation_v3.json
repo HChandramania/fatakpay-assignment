@@ -1,0 +1,2225 @@
+{
+  "evaluation_design": "Exploratory grouped holdout, post-audit owner rubric v3; previously observed AI-assisted owner test labels unchanged.",
+  "test_calls": 20,
+  "test_groups": 3,
+  "test_provenance": "owner_ai_assisted, legacy origin overridden by preserved provenance correction",
+  "rubric_compatibility": {
+    "original_owner_triples": 17,
+    "triples_without_v3_relevant_response": 0,
+    "triples_without_v3_recognized_acceptance": 5
+  },
+  "validation_errors": {},
+  "methods": {
+    "rules": {
+      "agent_profanity": {
+        "test_support": {
+          "present": 5,
+          "absent": 15,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 20,
+        "scored": 20,
+        "abstained_or_unavailable": 0,
+        "tp": 5,
+        "tn": 15,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "both_classes_scored": true,
+        "coverage": 1.0,
+        "abstentions": 0,
+        "unavailable": 0,
+        "errors": 0
+      },
+      "customer_profanity": {
+        "test_support": {
+          "present": 0,
+          "absent": 20,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 20,
+        "scored": 20,
+        "abstained_or_unavailable": 0,
+        "tp": 0,
+        "tn": 20,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "both_classes_scored": false,
+        "coverage": 1.0,
+        "abstentions": 0,
+        "unavailable": 0,
+        "errors": 0
+      },
+      "privacy_violation": {
+        "test_support": {
+          "present": 3,
+          "absent": 17,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 20,
+        "scored": 15,
+        "abstained_or_unavailable": 5,
+        "tp": 3,
+        "tn": 12,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "both_classes_scored": true,
+        "coverage": 0.75,
+        "abstentions": 5,
+        "unavailable": 0,
+        "errors": 0
+      }
+    },
+    "ml": {
+      "agent_profanity": {
+        "test_support": {
+          "present": 5,
+          "absent": 15,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 20,
+        "scored": 20,
+        "abstained_or_unavailable": 0,
+        "tp": 0,
+        "tn": 15,
+        "fp": 0,
+        "fn": 5,
+        "accuracy": 0.75,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "both_classes_scored": true,
+        "coverage": 1.0,
+        "abstentions": 0,
+        "unavailable": 0,
+        "errors": 0
+      },
+      "customer_profanity": {
+        "test_support": {
+          "present": 0,
+          "absent": 20,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 20,
+        "scored": 20,
+        "abstained_or_unavailable": 0,
+        "tp": 0,
+        "tn": 20,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "both_classes_scored": false,
+        "coverage": 1.0,
+        "abstentions": 0,
+        "unavailable": 0,
+        "errors": 0
+      },
+      "privacy_violation": {
+        "test_support": {
+          "present": 3,
+          "absent": 17,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 20,
+        "scored": 3,
+        "abstained_or_unavailable": 17,
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 3,
+        "accuracy": 0.0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "both_classes_scored": false,
+        "coverage": 0.15,
+        "abstentions": 17,
+        "unavailable": 0,
+        "errors": 0
+      }
+    },
+    "llm": {
+      "agent_profanity": {
+        "test_support": {
+          "present": 5,
+          "absent": 15,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 20,
+        "scored": 0,
+        "abstained_or_unavailable": 20,
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": null,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "both_classes_scored": false,
+        "coverage": 0.0,
+        "abstentions": 0,
+        "unavailable": 20,
+        "errors": 0
+      },
+      "customer_profanity": {
+        "test_support": {
+          "present": 0,
+          "absent": 20,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 20,
+        "scored": 0,
+        "abstained_or_unavailable": 20,
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": null,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "both_classes_scored": false,
+        "coverage": 0.0,
+        "abstentions": 0,
+        "unavailable": 20,
+        "errors": 0
+      },
+      "privacy_violation": {
+        "test_support": {
+          "present": 3,
+          "absent": 17,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 20,
+        "scored": 0,
+        "abstained_or_unavailable": 20,
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": null,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "both_classes_scored": false,
+        "coverage": 0.0,
+        "abstentions": 0,
+        "unavailable": 20,
+        "errors": 0
+      }
+    }
+  },
+  "before_v2": {
+    "rules": {
+      "agent_profanity": {
+        "test_support": {
+          "present": 5,
+          "absent": 15,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 20,
+        "scored": 20,
+        "abstained_or_unavailable": 0,
+        "tp": 5,
+        "tn": 15,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "both_classes_scored": true
+      },
+      "customer_profanity": {
+        "test_support": {
+          "present": 0,
+          "absent": 20,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 20,
+        "scored": 20,
+        "abstained_or_unavailable": 0,
+        "tp": 0,
+        "tn": 20,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "both_classes_scored": false
+      },
+      "privacy_violation": {
+        "test_support": {
+          "present": 3,
+          "absent": 17,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 20,
+        "scored": 3,
+        "abstained_or_unavailable": 17,
+        "tp": 3,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "both_classes_scored": false
+      }
+    },
+    "ml": {
+      "agent_profanity": {
+        "test_support": {
+          "present": 5,
+          "absent": 15,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 20,
+        "scored": 20,
+        "abstained_or_unavailable": 0,
+        "tp": 0,
+        "tn": 15,
+        "fp": 0,
+        "fn": 5,
+        "accuracy": 0.75,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "both_classes_scored": true
+      },
+      "customer_profanity": {
+        "test_support": {
+          "present": 0,
+          "absent": 20,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 20,
+        "scored": 20,
+        "abstained_or_unavailable": 0,
+        "tp": 0,
+        "tn": 20,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": 1.0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "both_classes_scored": false
+      },
+      "privacy_violation": {
+        "test_support": {
+          "present": 3,
+          "absent": 17,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 20,
+        "scored": 20,
+        "abstained_or_unavailable": 0,
+        "tp": 0,
+        "tn": 17,
+        "fp": 0,
+        "fn": 3,
+        "accuracy": 0.85,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "both_classes_scored": true
+      }
+    },
+    "llm": {
+      "agent_profanity": {
+        "test_support": {
+          "present": 5,
+          "absent": 15,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 20,
+        "scored": 0,
+        "abstained_or_unavailable": 20,
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": null,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "both_classes_scored": false
+      },
+      "customer_profanity": {
+        "test_support": {
+          "present": 0,
+          "absent": 20,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 20,
+        "scored": 0,
+        "abstained_or_unavailable": 20,
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": null,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "both_classes_scored": false
+      },
+      "privacy_violation": {
+        "test_support": {
+          "present": 3,
+          "absent": 17,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 20,
+        "scored": 0,
+        "abstained_or_unavailable": 20,
+        "tp": 0,
+        "tn": 0,
+        "fp": 0,
+        "fn": 0,
+        "accuracy": null,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "both_classes_scored": false
+      }
+    }
+  },
+  "pairwise_common_success": {
+    "agent_profanity": {
+      "calls": 20,
+      "methods": {
+        "rules": {
+          "test_support": {
+            "present": 5,
+            "absent": 15,
+            "ambiguous": 0,
+            "unlabeled": 0,
+            "invalid": 0
+          },
+          "eligible": 20,
+          "scored": 20,
+          "abstained_or_unavailable": 0,
+          "tp": 5,
+          "tn": 15,
+          "fp": 0,
+          "fn": 0,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "both_classes_scored": true,
+          "coverage": 1.0,
+          "abstentions": 0,
+          "unavailable": 0,
+          "errors": 0
+        },
+        "ml": {
+          "test_support": {
+            "present": 5,
+            "absent": 15,
+            "ambiguous": 0,
+            "unlabeled": 0,
+            "invalid": 0
+          },
+          "eligible": 20,
+          "scored": 20,
+          "abstained_or_unavailable": 0,
+          "tp": 0,
+          "tn": 15,
+          "fp": 0,
+          "fn": 5,
+          "accuracy": 0.75,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "both_classes_scored": true,
+          "coverage": 1.0,
+          "abstentions": 0,
+          "unavailable": 0,
+          "errors": 0
+        }
+      },
+      "all_three_calls": 0
+    },
+    "customer_profanity": {
+      "calls": 20,
+      "methods": {
+        "rules": {
+          "test_support": {
+            "present": 0,
+            "absent": 20,
+            "ambiguous": 0,
+            "unlabeled": 0,
+            "invalid": 0
+          },
+          "eligible": 20,
+          "scored": 20,
+          "abstained_or_unavailable": 0,
+          "tp": 0,
+          "tn": 20,
+          "fp": 0,
+          "fn": 0,
+          "accuracy": 1.0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "both_classes_scored": false,
+          "coverage": 1.0,
+          "abstentions": 0,
+          "unavailable": 0,
+          "errors": 0
+        },
+        "ml": {
+          "test_support": {
+            "present": 0,
+            "absent": 20,
+            "ambiguous": 0,
+            "unlabeled": 0,
+            "invalid": 0
+          },
+          "eligible": 20,
+          "scored": 20,
+          "abstained_or_unavailable": 0,
+          "tp": 0,
+          "tn": 20,
+          "fp": 0,
+          "fn": 0,
+          "accuracy": 1.0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "both_classes_scored": false,
+          "coverage": 1.0,
+          "abstentions": 0,
+          "unavailable": 0,
+          "errors": 0
+        }
+      },
+      "all_three_calls": 0
+    },
+    "privacy_violation": {
+      "calls": 3,
+      "methods": {
+        "rules": {
+          "test_support": {
+            "present": 3,
+            "absent": 0,
+            "ambiguous": 0,
+            "unlabeled": 0,
+            "invalid": 0
+          },
+          "eligible": 3,
+          "scored": 3,
+          "abstained_or_unavailable": 0,
+          "tp": 3,
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "accuracy": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "both_classes_scored": false,
+          "coverage": 1.0,
+          "abstentions": 0,
+          "unavailable": 0,
+          "errors": 0
+        },
+        "ml": {
+          "test_support": {
+            "present": 3,
+            "absent": 0,
+            "ambiguous": 0,
+            "unlabeled": 0,
+            "invalid": 0
+          },
+          "eligible": 3,
+          "scored": 3,
+          "abstained_or_unavailable": 0,
+          "tp": 0,
+          "tn": 0,
+          "fp": 0,
+          "fn": 3,
+          "accuracy": 0.0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "both_classes_scored": false,
+          "coverage": 1.0,
+          "abstentions": 0,
+          "unavailable": 0,
+          "errors": 0
+        }
+      },
+      "all_three_calls": 0
+    }
+  },
+  "latency_ms": {
+    "rules": {
+      "median": 0.37570000858977437,
+      "p95": 0.5362199997762218,
+      "max": 0.5574999959208071,
+      "runs": 20
+    },
+    "ml": {
+      "median": 16.48270001169294,
+      "p95": 20.35942002548836,
+      "max": 22.08309998968616,
+      "runs": 20
+    }
+  },
+  "before_latency_ms": {
+    "rules": {
+      "median": 0.13704999582841992,
+      "max": 0.22340001305565238,
+      "runs": 20,
+      "policy": "one sequential pass; no warmup; model load excluded"
+    },
+    "ml": {
+      "median": 13.515149999875575,
+      "max": 17.407899955287576,
+      "runs": 20,
+      "policy": "one sequential pass; no warmup; model load excluded"
+    }
+  },
+  "latency_policy": "One sequential pass including v3 result validation, no warmup, model load excluded; v2 did not include this validation, so latency differences are not controlled speed benchmarks.",
+  "development_annotation_summary": {
+    "calls": 80,
+    "groups": 13,
+    "structurally_valid": 80,
+    "human_reviewed": 0,
+    "support": {
+      "agent_profanity": {
+        "present": 10,
+        "absent": 70
+      },
+      "customer_profanity": {
+        "absent": 65,
+        "present": 15
+      },
+      "privacy_violation": {
+        "ambiguous": 21,
+        "absent": 47,
+        "present": 12
+      }
+    },
+    "events": {
+      "verification_request": 63,
+      "verification_response": 62,
+      "verification_completion": 41,
+      "financial_disclosure": 69
+    },
+    "acceptance_kinds": {
+      "contextual": 24,
+      "explicit": 17
+    },
+    "privacy_transitions": {
+      "ambiguous->ambiguous": 21,
+      "ambiguous->absent": 37,
+      "absent->absent": 10,
+      "present->present": 12
+    },
+    "reprocessed_same_turn_cases": 36,
+    "same_turn_new_labels": {
+      "absent": 36
+    },
+    "missing_fd_investigations": {
+      "calls": 3,
+      "fd_found": 2,
+      "new_labels": {
+        "absent": 1,
+        "ambiguous": 2
+      }
+    },
+    "ambiguity_reasons": {
+      "missing_or_uncertain_acceptance": 21
+    }
+  },
+  "development_validation": {
+    "design": "3-fold group-disjoint development validation against weak v3 labels; non-nested selected hyperparameters",
+    "limitations": "Hyperparameter selection used development folds; selection optimism and weak-label circularity remain.",
+    "folds": [
+      {
+        "fold": 0,
+        "training_calls": 53,
+        "validation_calls": 27,
+        "training_groups": 10,
+        "validation_groups": 3,
+        "unavailable_targets": []
+      },
+      {
+        "fold": 1,
+        "training_calls": 53,
+        "validation_calls": 27,
+        "training_groups": 8,
+        "validation_groups": 5,
+        "unavailable_targets": []
+      },
+      {
+        "fold": 2,
+        "training_calls": 54,
+        "validation_calls": 26,
+        "training_groups": 8,
+        "validation_groups": 5,
+        "unavailable_targets": []
+      }
+    ],
+    "full_development_prediction_schema_errors": {},
+    "endpoints": {
+      "agent_profanity": {
+        "test_support": {
+          "present": 10,
+          "absent": 70,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 80,
+        "scored": 80,
+        "abstained_or_unavailable": 0,
+        "tp": 0,
+        "tn": 70,
+        "fp": 0,
+        "fn": 10,
+        "accuracy": 0.875,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "both_classes_scored": true
+      },
+      "customer_profanity": {
+        "test_support": {
+          "present": 15,
+          "absent": 65,
+          "ambiguous": 0,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 80,
+        "scored": 80,
+        "abstained_or_unavailable": 0,
+        "tp": 0,
+        "tn": 65,
+        "fp": 0,
+        "fn": 15,
+        "accuracy": 0.8125,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0,
+        "both_classes_scored": true
+      },
+      "privacy_violation": {
+        "test_support": {
+          "present": 12,
+          "absent": 47,
+          "ambiguous": 21,
+          "unlabeled": 0,
+          "invalid": 0
+        },
+        "eligible": 59,
+        "scored": 21,
+        "abstained_or_unavailable": 38,
+        "tp": 2,
+        "tn": 9,
+        "fp": 0,
+        "fn": 10,
+        "accuracy": 0.5238095238095238,
+        "precision": 1.0,
+        "recall": 0.16666666666666666,
+        "f1": 0.2857142857142857,
+        "both_classes_scored": true
+      }
+    }
+  },
+  "training": {
+    "targets": {
+      "profanity": {
+        "status": "trained",
+        "support": {
+          "positive_utterances": 38,
+          "negative_utterances": 585,
+          "uncertain_utterances_excluded": 0,
+          "eligible_calls": 80,
+          "positive_calls": 25,
+          "negative_calls": 55,
+          "positive_groups": 5,
+          "negative_utterance_groups": 13,
+          "eligible_groups": 13
+        },
+        "selected": {
+          "C": 0.1,
+          "class_weight": null,
+          "macro_f1": 0.48427152317880795,
+          "scored_utterances": 623,
+          "confusion_tn_fp_fn_tp": [
+            585,
+            0,
+            38,
+            0
+          ],
+          "folds": [
+            {
+              "fold": 0,
+              "status": "scored",
+              "train_groups": 9,
+              "validation_groups": 4,
+              "validation_positive": 12,
+              "validation_negative": 194
+            },
+            {
+              "fold": 1,
+              "status": "scored",
+              "train_groups": 8,
+              "validation_groups": 5,
+              "validation_positive": 1,
+              "validation_negative": 211
+            },
+            {
+              "fold": 2,
+              "status": "scored",
+              "train_groups": 9,
+              "validation_groups": 4,
+              "validation_positive": 25,
+              "validation_negative": 180
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "C": 0.1,
+            "class_weight": null,
+            "macro_f1": 0.48427152317880795,
+            "scored_utterances": 623,
+            "confusion_tn_fp_fn_tp": [
+              585,
+              0,
+              38,
+              0
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 12,
+                "validation_negative": 194
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 1,
+                "validation_negative": 211
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 25,
+                "validation_negative": 180
+              }
+            ]
+          },
+          {
+            "C": 0.1,
+            "class_weight": "balanced",
+            "macro_f1": 0.48384424192212094,
+            "scored_utterances": 623,
+            "confusion_tn_fp_fn_tp": [
+              584,
+              1,
+              38,
+              0
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 12,
+                "validation_negative": 194
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 1,
+                "validation_negative": 211
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 25,
+                "validation_negative": 180
+              }
+            ]
+          },
+          {
+            "C": 1.0,
+            "class_weight": null,
+            "macro_f1": 0.48427152317880795,
+            "scored_utterances": 623,
+            "confusion_tn_fp_fn_tp": [
+              585,
+              0,
+              38,
+              0
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 12,
+                "validation_negative": 194
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 1,
+                "validation_negative": 211
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 25,
+                "validation_negative": 180
+              }
+            ]
+          },
+          {
+            "C": 1.0,
+            "class_weight": "balanced",
+            "macro_f1": 0.48427152317880795,
+            "scored_utterances": 623,
+            "confusion_tn_fp_fn_tp": [
+              585,
+              0,
+              38,
+              0
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 12,
+                "validation_negative": 194
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 1,
+                "validation_negative": 211
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 25,
+                "validation_negative": 180
+              }
+            ]
+          },
+          {
+            "C": 10.0,
+            "class_weight": null,
+            "macro_f1": 0.48427152317880795,
+            "scored_utterances": 623,
+            "confusion_tn_fp_fn_tp": [
+              585,
+              0,
+              38,
+              0
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 12,
+                "validation_negative": 194
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 1,
+                "validation_negative": 211
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 25,
+                "validation_negative": 180
+              }
+            ]
+          },
+          {
+            "C": 10.0,
+            "class_weight": "balanced",
+            "macro_f1": 0.48427152317880795,
+            "scored_utterances": 623,
+            "confusion_tn_fp_fn_tp": [
+              585,
+              0,
+              38,
+              0
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 12,
+                "validation_negative": 194
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 1,
+                "validation_negative": 211
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 25,
+                "validation_negative": 180
+              }
+            ]
+          }
+        ],
+        "validation_semantics": "3-fold grouped development weak-label agreement; not independent gold or nested CV",
+        "threshold": 0.5
+      },
+      "verification_request": {
+        "status": "trained",
+        "support": {
+          "positive_utterances": 63,
+          "negative_utterances": 290,
+          "uncertain_utterances_excluded": 0,
+          "eligible_calls": 80,
+          "positive_calls": 63,
+          "negative_calls": 17,
+          "positive_groups": 9,
+          "negative_utterance_groups": 13,
+          "eligible_groups": 13
+        },
+        "selected": {
+          "C": 10.0,
+          "class_weight": "balanced",
+          "macro_f1": 0.8529818763182997,
+          "scored_utterances": 353,
+          "confusion_tn_fp_fn_tp": [
+            273,
+            17,
+            14,
+            49
+          ],
+          "folds": [
+            {
+              "fold": 0,
+              "status": "scored",
+              "train_groups": 9,
+              "validation_groups": 4,
+              "validation_positive": 18,
+              "validation_negative": 102
+            },
+            {
+              "fold": 1,
+              "status": "scored",
+              "train_groups": 9,
+              "validation_groups": 4,
+              "validation_positive": 21,
+              "validation_negative": 94
+            },
+            {
+              "fold": 2,
+              "status": "scored",
+              "train_groups": 8,
+              "validation_groups": 5,
+              "validation_positive": 24,
+              "validation_negative": 94
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "C": 0.1,
+            "class_weight": null,
+            "macro_f1": 0.4510108864696734,
+            "scored_utterances": 353,
+            "confusion_tn_fp_fn_tp": [
+              290,
+              0,
+              63,
+              0
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 18,
+                "validation_negative": 102
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 21,
+                "validation_negative": 94
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 24,
+                "validation_negative": 94
+              }
+            ]
+          },
+          {
+            "C": 0.1,
+            "class_weight": "balanced",
+            "macro_f1": 0.7996388028895769,
+            "scored_utterances": 353,
+            "confusion_tn_fp_fn_tp": [
+              263,
+              27,
+              17,
+              46
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 18,
+                "validation_negative": 102
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 21,
+                "validation_negative": 94
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 24,
+                "validation_negative": 94
+              }
+            ]
+          },
+          {
+            "C": 1.0,
+            "class_weight": null,
+            "macro_f1": 0.6862222222222223,
+            "scored_utterances": 353,
+            "confusion_tn_fp_fn_tp": [
+              290,
+              0,
+              45,
+              18
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 18,
+                "validation_negative": 102
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 21,
+                "validation_negative": 94
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 24,
+                "validation_negative": 94
+              }
+            ]
+          },
+          {
+            "C": 1.0,
+            "class_weight": "balanced",
+            "macro_f1": 0.814336843995741,
+            "scored_utterances": 353,
+            "confusion_tn_fp_fn_tp": [
+              264,
+              26,
+              15,
+              48
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 18,
+                "validation_negative": 102
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 21,
+                "validation_negative": 94
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 24,
+                "validation_negative": 94
+              }
+            ]
+          },
+          {
+            "C": 10.0,
+            "class_weight": null,
+            "macro_f1": 0.8124426411631165,
+            "scored_utterances": 353,
+            "confusion_tn_fp_fn_tp": [
+              285,
+              5,
+              28,
+              35
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 18,
+                "validation_negative": 102
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 21,
+                "validation_negative": 94
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 24,
+                "validation_negative": 94
+              }
+            ]
+          },
+          {
+            "C": 10.0,
+            "class_weight": "balanced",
+            "macro_f1": 0.8529818763182997,
+            "scored_utterances": 353,
+            "confusion_tn_fp_fn_tp": [
+              273,
+              17,
+              14,
+              49
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 18,
+                "validation_negative": 102
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 21,
+                "validation_negative": 94
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 24,
+                "validation_negative": 94
+              }
+            ]
+          }
+        ],
+        "validation_semantics": "3-fold grouped development weak-label agreement; not independent gold or nested CV",
+        "threshold": 0.5
+      },
+      "verification_response": {
+        "status": "trained",
+        "support": {
+          "positive_utterances": 62,
+          "negative_utterances": 207,
+          "uncertain_utterances_excluded": 1,
+          "eligible_calls": 80,
+          "positive_calls": 62,
+          "negative_calls": 18,
+          "positive_groups": 8,
+          "negative_utterance_groups": 13,
+          "eligible_groups": 13
+        },
+        "selected": {
+          "C": 0.1,
+          "class_weight": "balanced",
+          "macro_f1": 0.9745076856011069,
+          "scored_utterances": 269,
+          "confusion_tn_fp_fn_tp": [
+            202,
+            5,
+            0,
+            62
+          ],
+          "folds": [
+            {
+              "fold": 0,
+              "status": "scored",
+              "train_groups": 9,
+              "validation_groups": 4,
+              "validation_positive": 22,
+              "validation_negative": 70
+            },
+            {
+              "fold": 1,
+              "status": "scored",
+              "train_groups": 8,
+              "validation_groups": 5,
+              "validation_positive": 19,
+              "validation_negative": 70
+            },
+            {
+              "fold": 2,
+              "status": "scored",
+              "train_groups": 9,
+              "validation_groups": 4,
+              "validation_positive": 21,
+              "validation_negative": 67
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "C": 0.1,
+            "class_weight": null,
+            "macro_f1": 0.43487394957983194,
+            "scored_utterances": 269,
+            "confusion_tn_fp_fn_tp": [
+              207,
+              0,
+              62,
+              0
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 22,
+                "validation_negative": 70
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 19,
+                "validation_negative": 70
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 21,
+                "validation_negative": 67
+              }
+            ]
+          },
+          {
+            "C": 0.1,
+            "class_weight": "balanced",
+            "macro_f1": 0.9745076856011069,
+            "scored_utterances": 269,
+            "confusion_tn_fp_fn_tp": [
+              202,
+              5,
+              0,
+              62
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 22,
+                "validation_negative": 70
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 19,
+                "validation_negative": 70
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 21,
+                "validation_negative": 67
+              }
+            ]
+          },
+          {
+            "C": 1.0,
+            "class_weight": null,
+            "macro_f1": 0.9071604035974582,
+            "scored_utterances": 269,
+            "confusion_tn_fp_fn_tp": [
+              202,
+              5,
+              12,
+              50
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 22,
+                "validation_negative": 70
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 19,
+                "validation_negative": 70
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 21,
+                "validation_negative": 67
+              }
+            ]
+          },
+          {
+            "C": 1.0,
+            "class_weight": "balanced",
+            "macro_f1": 0.9745076856011069,
+            "scored_utterances": 269,
+            "confusion_tn_fp_fn_tp": [
+              202,
+              5,
+              0,
+              62
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 22,
+                "validation_negative": 70
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 19,
+                "validation_negative": 70
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 21,
+                "validation_negative": 67
+              }
+            ]
+          },
+          {
+            "C": 10.0,
+            "class_weight": null,
+            "macro_f1": 0.9420315407973356,
+            "scored_utterances": 269,
+            "confusion_tn_fp_fn_tp": [
+              202,
+              5,
+              6,
+              56
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 22,
+                "validation_negative": 70
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 19,
+                "validation_negative": 70
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 21,
+                "validation_negative": 67
+              }
+            ]
+          },
+          {
+            "C": 10.0,
+            "class_weight": "balanced",
+            "macro_f1": 0.9745076856011069,
+            "scored_utterances": 269,
+            "confusion_tn_fp_fn_tp": [
+              202,
+              5,
+              0,
+              62
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 22,
+                "validation_negative": 70
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 19,
+                "validation_negative": 70
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 21,
+                "validation_negative": 67
+              }
+            ]
+          }
+        ],
+        "validation_semantics": "3-fold grouped development weak-label agreement; not independent gold or nested CV",
+        "threshold": 0.5
+      },
+      "verification_completion": {
+        "status": "trained",
+        "support": {
+          "positive_utterances": 41,
+          "negative_utterances": 312,
+          "uncertain_utterances_excluded": 0,
+          "eligible_calls": 80,
+          "positive_calls": 41,
+          "negative_calls": 39,
+          "positive_groups": 4,
+          "negative_utterance_groups": 13,
+          "eligible_groups": 13
+        },
+        "selected": {
+          "C": 0.1,
+          "class_weight": "balanced",
+          "macro_f1": 0.5653734314829854,
+          "scored_utterances": 353,
+          "confusion_tn_fp_fn_tp": [
+            300,
+            12,
+            35,
+            6
+          ],
+          "folds": [
+            {
+              "fold": 0,
+              "status": "scored",
+              "train_groups": 9,
+              "validation_groups": 4,
+              "validation_positive": 17,
+              "validation_negative": 103
+            },
+            {
+              "fold": 1,
+              "status": "scored",
+              "train_groups": 9,
+              "validation_groups": 4,
+              "validation_positive": 16,
+              "validation_negative": 99
+            },
+            {
+              "fold": 2,
+              "status": "scored",
+              "train_groups": 8,
+              "validation_groups": 5,
+              "validation_positive": 8,
+              "validation_negative": 110
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "C": 0.1,
+            "class_weight": null,
+            "macro_f1": 0.4691729323308271,
+            "scored_utterances": 353,
+            "confusion_tn_fp_fn_tp": [
+              312,
+              0,
+              41,
+              0
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 17,
+                "validation_negative": 103
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 16,
+                "validation_negative": 99
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 8,
+                "validation_negative": 110
+              }
+            ]
+          },
+          {
+            "C": 0.1,
+            "class_weight": "balanced",
+            "macro_f1": 0.5653734314829854,
+            "scored_utterances": 353,
+            "confusion_tn_fp_fn_tp": [
+              300,
+              12,
+              35,
+              6
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 17,
+                "validation_negative": 103
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 16,
+                "validation_negative": 99
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 8,
+                "validation_negative": 110
+              }
+            ]
+          },
+          {
+            "C": 1.0,
+            "class_weight": null,
+            "macro_f1": 0.46515151515151515,
+            "scored_utterances": 353,
+            "confusion_tn_fp_fn_tp": [
+              307,
+              5,
+              41,
+              0
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 17,
+                "validation_negative": 103
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 16,
+                "validation_negative": 99
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 8,
+                "validation_negative": 110
+              }
+            ]
+          },
+          {
+            "C": 1.0,
+            "class_weight": "balanced",
+            "macro_f1": 0.5491698595146871,
+            "scored_utterances": 353,
+            "confusion_tn_fp_fn_tp": [
+              300,
+              12,
+              36,
+              5
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 17,
+                "validation_negative": 103
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 16,
+                "validation_negative": 99
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 8,
+                "validation_negative": 110
+              }
+            ]
+          },
+          {
+            "C": 10.0,
+            "class_weight": null,
+            "macro_f1": 0.4635258358662614,
+            "scored_utterances": 353,
+            "confusion_tn_fp_fn_tp": [
+              305,
+              7,
+              41,
+              0
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 17,
+                "validation_negative": 103
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 16,
+                "validation_negative": 99
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 8,
+                "validation_negative": 110
+              }
+            ]
+          },
+          {
+            "C": 10.0,
+            "class_weight": "balanced",
+            "macro_f1": 0.5491698595146871,
+            "scored_utterances": 353,
+            "confusion_tn_fp_fn_tp": [
+              300,
+              12,
+              36,
+              5
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 17,
+                "validation_negative": 103
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 16,
+                "validation_negative": 99
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 8,
+                "validation_negative": 110
+              }
+            ]
+          }
+        ],
+        "validation_semantics": "3-fold grouped development weak-label agreement; not independent gold or nested CV",
+        "threshold": 0.5
+      },
+      "financial_disclosure": {
+        "status": "trained",
+        "support": {
+          "positive_utterances": 69,
+          "negative_utterances": 284,
+          "uncertain_utterances_excluded": 0,
+          "eligible_calls": 80,
+          "positive_calls": 69,
+          "negative_calls": 11,
+          "positive_groups": 10,
+          "negative_utterance_groups": 13,
+          "eligible_groups": 13
+        },
+        "selected": {
+          "C": 0.1,
+          "class_weight": "balanced",
+          "macro_f1": 0.8624669165558287,
+          "scored_utterances": 353,
+          "confusion_tn_fp_fn_tp": [
+            274,
+            10,
+            19,
+            50
+          ],
+          "folds": [
+            {
+              "fold": 0,
+              "status": "scored",
+              "train_groups": 9,
+              "validation_groups": 4,
+              "validation_positive": 22,
+              "validation_negative": 98
+            },
+            {
+              "fold": 1,
+              "status": "scored",
+              "train_groups": 9,
+              "validation_groups": 4,
+              "validation_positive": 21,
+              "validation_negative": 94
+            },
+            {
+              "fold": 2,
+              "status": "scored",
+              "train_groups": 8,
+              "validation_groups": 5,
+              "validation_positive": 26,
+              "validation_negative": 92
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "C": 0.1,
+            "class_weight": null,
+            "macro_f1": 0.44583987441130296,
+            "scored_utterances": 353,
+            "confusion_tn_fp_fn_tp": [
+              284,
+              0,
+              69,
+              0
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 22,
+                "validation_negative": 98
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 21,
+                "validation_negative": 94
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 26,
+                "validation_negative": 92
+              }
+            ]
+          },
+          {
+            "C": 0.1,
+            "class_weight": "balanced",
+            "macro_f1": 0.8624669165558287,
+            "scored_utterances": 353,
+            "confusion_tn_fp_fn_tp": [
+              274,
+              10,
+              19,
+              50
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 22,
+                "validation_negative": 98
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 21,
+                "validation_negative": 94
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 26,
+                "validation_negative": 92
+              }
+            ]
+          },
+          {
+            "C": 1.0,
+            "class_weight": null,
+            "macro_f1": 0.7037795381310419,
+            "scored_utterances": 353,
+            "confusion_tn_fp_fn_tp": [
+              279,
+              5,
+              45,
+              24
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 22,
+                "validation_negative": 98
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 21,
+                "validation_negative": 94
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 26,
+                "validation_negative": 92
+              }
+            ]
+          },
+          {
+            "C": 1.0,
+            "class_weight": "balanced",
+            "macro_f1": 0.8277064245771102,
+            "scored_utterances": 353,
+            "confusion_tn_fp_fn_tp": [
+              274,
+              10,
+              25,
+              44
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 22,
+                "validation_negative": 98
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 21,
+                "validation_negative": 94
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 26,
+                "validation_negative": 92
+              }
+            ]
+          },
+          {
+            "C": 10.0,
+            "class_weight": null,
+            "macro_f1": 0.8473711518505708,
+            "scored_utterances": 353,
+            "confusion_tn_fp_fn_tp": [
+              279,
+              5,
+              25,
+              44
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 22,
+                "validation_negative": 98
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 21,
+                "validation_negative": 94
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 26,
+                "validation_negative": 92
+              }
+            ]
+          },
+          {
+            "C": 10.0,
+            "class_weight": "balanced",
+            "macro_f1": 0.8277064245771102,
+            "scored_utterances": 353,
+            "confusion_tn_fp_fn_tp": [
+              274,
+              10,
+              25,
+              44
+            ],
+            "folds": [
+              {
+                "fold": 0,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 22,
+                "validation_negative": 98
+              },
+              {
+                "fold": 1,
+                "status": "scored",
+                "train_groups": 9,
+                "validation_groups": 4,
+                "validation_positive": 21,
+                "validation_negative": 94
+              },
+              {
+                "fold": 2,
+                "status": "scored",
+                "train_groups": 8,
+                "validation_groups": 5,
+                "validation_positive": 26,
+                "validation_negative": 92
+              }
+            ]
+          }
+        ],
+        "validation_semantics": "3-fold grouped development weak-label agreement; not independent gold or nested CV",
+        "threshold": 0.5
+      }
+    },
+    "methodology": "event-specific weak targets; pooled speaker profanity; grouped development C/weight selection",
+    "synthetic_training_examples": 0,
+    "threshold": 0.5,
+    "development_cv": "weak-label agreement only; selection and reporting share folds"
+  },
+  "limitations": [
+    "No new blind test set; original labels may conflict with v3, including acceptance and FD choices.",
+    "Unreviewed deterministic weak labels bias training and grouped validation toward the annotator.",
+    "Hyperparameter selection and development reporting are non-nested; no independent validation claim.",
+    "Ambiguous truth excluded endpoint-wise; conditional metrics exclude abstentions, which are reported explicitly.",
+    "No positive customer-profanity test calls; positive-class performance unavailable.",
+    "LLM unexecuted; no hosted cost or latency measured. Local infrastructure has cost."
+  ]
+}
