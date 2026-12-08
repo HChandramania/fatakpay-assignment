@@ -165,7 +165,7 @@ python -m compileall -q app.py cloud_app.py src scripts tests
 python -m scripts.check_public_files
 ```
 
-The current verified suite passed **222 tests**, including a source-only checkout without private data or fitted artifacts. Tests cover input validation, chronology, evidence integrity, metrics, model availability, provider failures, consent and Streamlit workflows. Hosted inference is measured separately from mocked provider responses in UI tests.
+The current Windows regression suite passed **222 tests**. Clean Linux source-only startup and genuine inference were verified separately without private data or fitted artifacts. Tests cover input validation, chronology, evidence integrity, metrics, model availability, provider failures, consent and Streamlit workflows. Hosted inference is measured separately from mocked provider responses in UI tests.
 
 Saved evaluation artifacts deliberately refuse overwrite. Do not rerun frozen evaluations to tune models against already exposed examples.
 

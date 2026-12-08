@@ -1027,3 +1027,8 @@ Fresh provisioning under2GiB, long/concurrent workloads and an actual Cloud depl
 remain unverified. Docker was used for Linux verification only, not required for deployment.
 Exact current instructions:docs/STREAMLIT_DEPLOYMENT.md and .streamlit/secrets.toml.example.
 README remains project-focused. Deployment-specific fixes are prepared for commit/push.
+
+Deployment source commit8855db5 was pushed to origin/main and its remote hash verified.
+Verification environments are explicit:222-test Windows regression; separate genuine
+Linux source-only startup/inference and2GiB cached-resource smoke. No full Linux regression
+suite is claimed. Deployment documentation clarifies this distinction.

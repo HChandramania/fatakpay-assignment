@@ -76,7 +76,7 @@ Verified on 2026-12-08 using a new Debian Bookworm/Python 3.13.18 image, install
 |---|---|
 | Python / PyTorch | 3.13.18 / 2.15.0+cpu; CUDA runtime `None` |
 | Production dependency integrity | `pip check` passed; no NVIDIA or sentence-transformer packages |
-| Regression / targeted tests | 222 passed in 28.33s; final Cloud/Secrets checks 8 passed in 11.46s |
+| Windows regression / targeted tests | 222 passed in 28.33s; final Cloud/Secrets checks 8 passed in 11.46s |
 | Source-only UI startup | Passed; 1.88 seconds, no Torch import or model files written |
 | Fresh public provisioning + ML | Passed; about 190 seconds including downloads, model loading and first inference |
 | Cached-file startup + ML | Passed; first ML inference about 9.17 seconds including model construction |
