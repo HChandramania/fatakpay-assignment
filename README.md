@@ -16,11 +16,13 @@ Use **Compare selected Phase10** for Phase8 regex, local Detoxify+NLI and split 
 The original comparison remains available as a baseline. For the evaluated LLM configuration,
 explicitly configure OpenRouter/openai/gpt-4.1-mini; no automatic provider switch occurs.
 
+Community Cloud: select repository main, entrypoint `cloud_app.py`, and use the documented TOML secrets with `APP_PROVISION_PUBLIC_MODELS="true"`. Hosted memory/model fit remains unverified.
+
 Native setup: install requirements, run `python -m scripts.setup_final_models`, then
 `python -m streamlit run app.py`. Public pretrained models are downloaded only during setup;
 private inference is local/offline. No private fitted artifacts are required for selected ML.
 See [native provisioning and exact environment variables](docs/DEPLOYMENT_READINESS.md).
-Docker is optional. Public deployment and GitHub URLs remain unverified requirements.
+Docker is optional. Source is published at [HChandramania/fatakpay-assignment](https://github.com/HChandramania/fatakpay-assignment) with private visibility preserved. Streamlit deployment remains incomplete because no Cloud browser session is available.
 
 Reproduce tests with `python -m pytest -q`. Evaluation artifacts are deliberately no-overwrite;
 do not rerun frozen evaluation scripts to tune against exposed samples. Reports derive from

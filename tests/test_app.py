@@ -67,7 +67,10 @@ def test_app_start_and_comparison_without_external_consent(app):
     app.button(key='analyze').click().run()
     assert not app.exception
     results=app.session_state['analysis_results']
-    assert results['rules']['status']=='ok' and results['ml']['status']=='ok'
+    from src.app_service import model_configuration
+    path,expected=model_configuration(configuration())
+    assert results['rules']['status']=='ok'
+    assert results['ml']['status']==('ok' if path.is_file() and expected else 'unavailable')
     assert results['llm']['error']=='EXTERNAL_CONSENT_REQUIRED'
 
 
@@ -114,7 +117,11 @@ def test_actual_widgets_all_approaches_llm_consent_and_evidence(app,monkeypatch)
     app.checkbox(key='consent').check().run();app.button(key='analyze').click().run()
     assert not app.exception and len(calls)==1
     results=app.session_state['analysis_results']
-    assert set(results)=={'rules','ml','llm'} and all(v['status']=='ok' for v in results.values())
+    from src.app_service import model_configuration
+    path,expected=model_configuration(configuration())
+    assert set(results)=={'rules','ml','llm'}
+    assert results['rules']['status']==results['llm']['status']=='ok'
+    assert results['ml']['status']==('ok' if path.is_file() and expected else 'unavailable')
     assert results['llm']['result']['evidence']['privacy_violation']==[0]
     assert app.dataframe and any('Start (s)' in frame.value.columns for frame in app.dataframe)
 

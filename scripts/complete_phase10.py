@@ -56,7 +56,9 @@ def main():
             methods[name]=deepcopy(selected)
             methods[name]['latency_ms']=None  # component latency is not isolated in this pass
             if selected['status']=='ok':
-                for endpoint in unsupported:methods[name]['result']['labels'][endpoint]='unavailable'
+                for endpoint in unsupported:
+                    methods[name]['result']['labels'][endpoint]='unavailable'
+                    methods[name]['result']['evidence'][endpoint]=[]
         methods['llm']=dict(status='unavailable',error='PRIVATE_PROCESSING_NOT_AUTHORIZED')
         findings[call_id]=methods
         if len(findings)%10==0:print('Completed local calls: '+str(len(findings)),flush=True)

@@ -1,3 +1,13 @@
+# Current Phase 10 publication status
+
+Source is pushed to https://github.com/HChandramania/fatakpay-assignment on main; private
+visibility is preserved. The owner selected Community Cloud. Use cloud_app.py as entrypoint.
+No browser surface is connected, and the in-app browser is unavailable, so an authenticated
+Cloud deploy and actual deployed URL could not be verified. GitHub is authenticated in the
+network-enabled execution context; the earlier restricted-context failure is resolved.
+No private source conversations or fitted artifacts were published. Historical phase notes
+below remain for provenance; the final native/Community Cloud instructions govern this release.
+
 # Streamlit deployment readiness
 
 The app is implemented in app.py around the frozen v3 engines. No annotation changes,
@@ -204,8 +214,7 @@ than because Docker is required. Never substitute the local URL for a public dep
 
 ## Selected target: Streamlit Community Cloud
 
-The owner selected Community Cloud on2026-12-08. GitHub CLI authentication is currently
-unavailable and an exact repository/account has not been supplied, so publication is blocked.
+The owner selected Community Cloud on2026-12-08. GitHub publication is complete to HChandramania/fatakpay-assignment; Cloud browser access remains unavailable.
 Authenticate locally with `gh auth login`; never send credentials through chat. Publish only
 the audited source archive to the specified owner-approved repository, not the entire workspace.
 
@@ -227,3 +236,27 @@ the audited source archive to the specified owner-approved repository, not the e
 Official instructions: https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy
 and https://docs.streamlit.io/deploy/streamlit-community-cloud/get-started/connect-your-github-account .
 Resource troubleshooting: https://docs.streamlit.io/knowledge-base/deploy/resource-limits .
+
+
+Community Cloud Secrets uses TOML, not the shell environment-file syntax above. Example:
+
+```toml
+LLM_PROVIDER = "openrouter"
+LLM_MODEL = "openai/gpt-4.1-mini"
+LLM_BASE_URL = "https://openrouter.ai/api/v1"
+OPENROUTER_API_KEY = "<paste the key directly into platform secrets, never Git>"
+LLM_EXTERNAL_ENABLED = "true"
+LLM_MAX_RETRIES = "0"
+LLM_TIMEOUT_SECONDS = "60"
+LLM_INPUT_USD_PER_MILLION = "0.40"
+LLM_OUTPUT_USD_PER_MILLION = "1.60"
+APP_PRIVATE_LLM_ENABLED = "false"
+APP_PROVISION_PUBLIC_MODELS = "true"
+APP_NLI_CACHE = "results/private/phase10_hf_cache"
+OMP_NUM_THREADS = "2"
+MKL_NUM_THREADS = "2"
+```
+
+Choose repository HChandramania/fatakpay-assignment, branch main, entrypoint cloud_app.py.
+Do not put a reviewed private-payload permission file on this public demonstration host.
+No deployed URL is supplied until actual Cloud deployment and synthetic inference are verified.

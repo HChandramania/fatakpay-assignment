@@ -82,7 +82,7 @@ Evaluation usage:71,950 input+7,086 output=79,036 tokens; estimated USD0.0401176
 | split LLM profanity | 85 | 1447.176 | 1835.163 | NA |
 | split LLM privacy | 85 | 1430.410 | 9439.656 | NA |
 
-Local benchmark timings include 40 development+85 evaluation calls, one pass on this CPU. NLI working set 786.6MiB, process peak 924.7MiB, private commit 2127.1MiB after model loading. These are process measurements, not model-only allocation. NLI cold load 757.38ms uses cached weights, not download time. Detoxify checkpoint 438,021,897 bytes; separate Detoxify cold-only latency was not isolated. Recorded split retry-case latencies double-count elapsed time when validation throws after provider completion. They are conservative recorded values, not unbiased wall times; the application copy fixes accounting without rerunning or editing frozen predictions. Full-corpus serial throughput and first selected-ML call are separately measured in phase10_full_corpus_summary.json.
+Local benchmark timings include 40 development+85 evaluation calls, one pass on this CPU. NLI working set 786.6MiB, process peak 924.7MiB, private commit 2127.1MiB after model loading. These are process measurements, not model-only allocation. NLI cold load 757.38ms uses cached weights, not download time. Detoxify checkpoint 438,021,897 bytes; separate Detoxify cold-only latency was not isolated. Recorded split retry-case latencies double-count elapsed time when validation throws after provider completion. They are conservative recorded values, not unbiased wall times; the application copy fixes accounting without rerunning or editing frozen predictions. Full-corpus serial throughput and first selected-ML call are separately measured in phase10_full_corpus_summary_v2.json.
 
 ## Final selection, app and production judgment
 
@@ -90,7 +90,7 @@ Recommended experimental profanity engine: local Detoxify toxicity 0.5 with Phas
 
 Streamlit exposes Compare selected Phase 10 plus explicit selected-ML and split-LLM options, retaining original baseline comparison. Selected ML uses local Detoxify+NLI and never silently falls back. The configured provider/model is displayed and never automatically switched. To reproduce the selected hosted configuration explicitly set OpenRouter and GPT-4.1 Mini; Groq remains a supported configurable transport. Optional hybrid was separately replayed on saved real model outputs: consensus between rules and ML bypasses the LLM; disagreement/nonbinary outcomes escalate. Invalid escalation requires human review. Evaluation privacy TP13/TN55/FP2/FN2, 8 abstentions on 80 binary cases,65% end-to-end positive detection. There are 10 unresolved calls including ambiguous references. This is prediction replay, not a new live routed latency/cost experiment; no standalone method is replaced.
 
-Native Python deployment is supported; Docker is optional. Public pretrained weights may be provisioned from official sources separately; private TF-IDF/embedding joblibs stay excluded and require owner distribution approval. No original calls, learned private vocabulary, credentials or private Call ID findings enter the public package. Full-corpus private lists are operational findings, not additional holdout accuracy. Public deployment and repository URLs remain unverified blockers.
+Native Python deployment is supported; Docker is optional. Public pretrained weights may be provisioned from official sources separately; private TF-IDF/embedding joblibs stay excluded and require owner distribution approval. No original calls, learned private vocabulary, credentials or private Call ID findings enter the public package. Full-corpus private lists are operational findings, not additional holdout accuracy. Repository source is published at https://github.com/HChandramania/fatakpay-assignment (private visibility preserved). The deployed Streamlit URL remains unverified.
 
 ## References and limitations
 
@@ -141,7 +141,7 @@ overlong quote or an overly restrictive validator. No invented per-case root-cau
 or independently adjudicated evidence accuracy is claimed. Future diagnostics should retain
 permitted synthetic rejected bodies; no new open-ended tuning is initiated here.
 
-Final regression after runtime/availability messaging corrections:214 passed,0 failed/skipped
+Earlier regression after runtime/availability messaging corrections:214 passed,0 failed/skipped
 in53.62s. Clean public-only native Streamlit staging passed with explicit missing-model and
 missing-consent handling. Model providers are mocked in UI tests; genuine inference is measured
 separately above. No connected browser screenshot or public deployment verification is claimed.
@@ -177,7 +177,7 @@ Call ID lists and evidence for v3 Regex, Phase8 Regex, v3 TF-IDF, Phase8 embeddi
 selected Detoxify and selected NLI views. LLM remains explicitly unavailable for all100 calls
 because private external processing is unauthorized. Every method/endpoint state list partitions
 all100 IDs; selected combined and standalone NLI privacy labels agree. Files remain private at
-results/private/phase10_full_corpus_v2.json; only aggregate counts/timing are public in
+results/private/phase10_full_corpus_final.json; only aggregate counts/timing are public in
 results/public/phase10_full_corpus_summary_v2.json. No accuracy is inferred from this export.
 
 Selected ML operational predictions: Agent15 positive/85 negative, Customer15/85, Privacy91
@@ -200,5 +200,45 @@ Final Cloud-entrypoint regression:216 passed,0 failed/skipped in34.15s. Public m
 explicitly enabled only by an operator setting. No private artifact is downloaded or published.
 The owner selected Streamlit Community Cloud and supplied HChandramania/fatakpay-assignment.
 Network-enabled GitHub authentication resolved the earlier restricted-context access failure;
-the target repository is private and empty. Its visibility is preserved. Streamlit publication
+the target repository was private and empty before publication. Its private visibility is preserved. Streamlit publication
 still requires authenticated Cloud deployment and an actual hosted health/inference smoke test.
+
+
+## Submission verdict and publication
+
+The audited source is published on main at https://github.com/HChandramania/fatakpay-assignment .
+Private repository visibility is preserved; the owner must grant evaluator access or explicitly
+change visibility. No customer data, fitted private model, credential or private evaluation
+row was published. Git attributes preserve PDF/ZIP and frozen policy bytes across platforms.
+
+All six standalone method/task implementations, balanced synthetic evaluation, full100-call
+local findings, model setup, Streamlit code and technical PDF are delivered. Original-dataset
+LLM findings remain incomplete without explicit processing authorization. The owner selected
+Streamlit Community Cloud, but no browser surface is connected and opening the in-app browser
+was explicitly unavailable. Therefore a deployed application URL and hosted resource/inference
+smoke are incomplete, not fabricated. Use repository main with cloud_app.py and the documented
+platform secrets/provisioning setting to finish the deployment when Cloud access is available.
+No production-readiness or independent blind-benchmark claim is made.
+
+Final full submission regression:216 passed,0 failed/skipped in18.18s after all application changes.
+
+
+## Final reproducibility verification
+
+Workspace regression:216 passed,0 failed/skipped in25.37s. A separate source-only checkout,
+with no private corpus, credentials or fitted models, passed216 tests in25.50s using the
+existing dependency environment (not a fresh OS/package installation). Initial source-only
+runs exposed a missing pytest scratch parent and two UI assertions assuming private weights;
+these were corrected without changing inference. One concurrent workspace run had215 passes
+and a Windows10053 loopback socket abort in the historical annotation UI test; the subsequent
+serial full run passed. All these actual outcomes are retained in private logs.
+
+On the five separately excluded ambiguous privacy references, Phase8 Regex returned3 ambiguous
+and2 absent; NLI returned0 ambiguous (3 present/2 absent); split LLM returned2 ambiguous,
+2 present and1 absent. These are authored-reference agreement counts, not independent human
+adjudication. NLI's failure to retain ambiguity on this subset materially limits production use.
+
+The final private export is results/private/phase10_full_corpus_final.json. It derives from
+the preserved v2 export by clearing evidence/events for unsupported standalone component
+endpoints only. All classifications and per-state Call ID lists remain identical; no inference,
+annotation or threshold changed. Component outputs are never represented as another method.

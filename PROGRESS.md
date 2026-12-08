@@ -924,3 +924,52 @@ the target repository is private and empty. Its visibility is preserved. Streaml
 still requires authenticated Cloud deployment and an actual hosted health/inference smoke test.
 
 Full-corpus export printed complete100-call summary and passed independent content/state integrity checks. PowerShell reported exit1 with native stderr diagnostic warnings; this is recorded rather than hidden. Output artifacts themselves contain100 completed calls and0 private external requests.
+
+
+Phase10 completion:100/100 calls exported and independently verified; every method/endpoint
+state list partitions100 IDs and selected/standalone NLI privacy labels agree. Private
+externally processed calls0. All216 final regression tests pass; exact final repeat timing
+is in results/private/phase10_regression_submission.txt. Source publication to the owner-specified
+private repository HChandramania/fatakpay-assignment/main succeeded. Visibility was preserved.
+Only fail-closed audited paths were copied to an isolated publication checkout. Added
+.gitattributes to preserve exact PDF/ZIP/policy bytes; repository blobs were checked against
+local originals. Root workspace Git history/index was not reset or committed.
+
+Community Cloud remains genuinely blocked:browser inventory empty and createBrowserTab(iab)
+returned unavailable. No UI authentication/deployment or hosted health check could run. Exact
+repo/branch/cloud_app.py entrypoint and secret/model provisioning instructions are documented.
+Private-dataset LLM processing also remains unauthorized. No other optimization is initiated.
+
+Final full regression timing:216 passed,0 failed/skipped in18.18s.
+
+
+## Final reproducibility verification
+
+Workspace regression:216 passed,0 failed/skipped in25.37s. A separate source-only checkout,
+with no private corpus, credentials or fitted models, passed216 tests in25.50s using the
+existing dependency environment (not a fresh OS/package installation). Initial source-only
+runs exposed a missing pytest scratch parent and two UI assertions assuming private weights;
+these were corrected without changing inference. One concurrent workspace run had215 passes
+and a Windows10053 loopback socket abort in the historical annotation UI test; the subsequent
+serial full run passed. All these actual outcomes are retained in private logs.
+
+On the five separately excluded ambiguous privacy references, Phase8 Regex returned3 ambiguous
+and2 absent; NLI returned0 ambiguous (3 present/2 absent); split LLM returned2 ambiguous,
+2 present and1 absent. These are authored-reference agreement counts, not independent human
+adjudication. NLI's failure to retain ambiguity on this subset materially limits production use.
+
+The final private export is results/private/phase10_full_corpus_final.json. It derives from
+the preserved v2 export by clearing evidence/events for unsupported standalone component
+endpoints only. All classifications and per-state Call ID lists remain identical; no inference,
+annotation or threshold changed. Component outputs are never represented as another method.
+
+Final release status:pass for feasible local implementation/evaluation/publication;conditional for actual Streamlit Cloud deployment and private-dataset LLM authorization. Prior artifacts remain preserved.
+
+
+Final artifact verification:versioned Phase10 PDF6 pages,all rendered,0 out-of-page blocks;
+all pages visually inspected (final updated pages5-6 rechecked). Original PDF/ZIP remain
+unchanged. New source archive is audited for known credentials, forbidden private/model paths
+and public JSON row fields; no findings. Exact byte-preserving Git attributes are included.
+Private completion freeze records13 implementation/benchmark/evaluation/export hashes and is
+explicitly a completion freeze, not fabricated pre-evaluation attestation. Stop after final
+package synchronization/publication; no additional model/annotation/prompt optimization.

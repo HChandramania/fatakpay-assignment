@@ -1,7 +1,7 @@
 # Final assignment requirements audit - Phase 10
 
 Date: 2026-12-08. Verdict: technically implemented and experimentally evaluated, but
-submission remains conditional. A public repository link, verified deployed Streamlit URL,
+submission remains conditional. A verified deployed Streamlit URL
 and original-dataset LLM findings are incomplete. Do not claim full assignment acceptance.
 Previous audit bytes are preserved under results/private/phase10_previous_docs.
 
@@ -14,7 +14,7 @@ Previous audit bytes are preserved under results/private/phase10_previous_docs.
 | Standalone LLM profanity | Pass on synthetic only | split OpenRouter,85/85 valid; Customer5 false negatives |
 | Standalone LLM privacy | Conditional | synthetic TP8/TN55/FP2/FN2;67/80 scored;11 validation failures,2 binary abstentions |
 | Original-dataset LLM findings | Incomplete | no explicit private external processing authorization; no calls sent |
-| Full-corpus positive/ambiguous/unavailable IDs | Private local export | phase10_full_corpus_v2.json; verified100 complete per-method state partitions; no private external calls |
+| Full-corpus positive/ambiguous/unavailable IDs | Private local export | phase10_full_corpus_final.json; verified100 complete per-method state partitions; no private external calls |
 | Supporting evidence | Pass structurally | exact utterance/span/role checks and original timestamps; no independent semantic evidence review claimed |
 | Frozen annotations and split | Preserved | original100 calls,80/20 partition, owner-AI-assisted test labels; no annotation changes |
 | Stronger separate benchmark | Pass |40 development/85 evaluation; Agent20+/65-, Customer22+/63-, Privacy20+/60-/5 ambiguous |
@@ -26,10 +26,10 @@ Previous audit bytes are preserved under results/private/phase10_previous_docs.
 | Model setup instructions | Pass, host validation required | scripts.setup_final_models and native Python deployment instructions; caches provisioned before private inference |
 | Private trained model distribution | Excluded | v2/v3 TF-IDF and Phase8 fitted embedding joblibs require owner approval; selected ML uses public pretrained weights |
 | Credentials/privacy/public contents | Safeguarded | no keys/raw calls/private IDs/trained private weights in public package; consent is not private authorization |
-| Regression/integration | Pass |216 passed in34.15s (including Community Cloud entrypoint); actual Streamlit widget paths, validation/failure isolation and endpoint metrics |
+| Regression/integration | Pass |216 passed in25.37s; source-only checkout216 passed in25.50s; actual Streamlit widget paths, validation/failure isolation and endpoint metrics |
 | Technical report PDF | Versioned | output/pdf/technical_report_phase10.pdf; previous PDF retained |
-| GitHub repository URL | Incomplete | target HChandramania/fatakpay-assignment supplied; authenticated publication being finalized |
-| Deployed Streamlit URL | Incomplete | native Python instructions prepared; Community Cloud selected; authenticated Cloud session and hosted smoke remain pending |
+| GitHub repository URL | Published, private | https://github.com/HChandramania/fatakpay-assignment on main; owner must provide evaluator access |
+| Deployed Streamlit URL | Incomplete | native Python instructions prepared; Community Cloud selected; no connected browser, in-app browser unavailable; hosted smoke and actual URL pending |
 | Optional video | Not produced | optional requirement |
 
 ## Operational and production judgment
