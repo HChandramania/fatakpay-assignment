@@ -98,3 +98,7 @@
 !/cloud_app.py
 
 !/.gitattributes
+
+!/requirements-dev.txt
+!/docs/STREAMLIT_DEPLOYMENT.md
+!/.streamlit/secrets.toml.example

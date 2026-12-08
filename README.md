@@ -52,7 +52,7 @@ python -m streamlit run app.py
 
 Open **http://localhost:8501**.
 
-The setup command downloads public pretrained models and tokenizers without reading conversations. Subsequent ML inference runs locally using cached resources. Combined model weights exceed 1 GB; check available memory before deployment.
+The setup command downloads public pretrained model files and tokenizers without reading conversations or constructing classifiers. Subsequent ML inference runs locally using cached resources. Production Linux requirements explicitly use CPU-only PyTorch; development dependencies are separate. Combined model weights exceed 1 GB; check available memory before deployment.
 
 ### Using the application
 
@@ -122,7 +122,7 @@ Process environment variables override `.env` values. Missing configuration or d
 
 **Credentials, an enable flag and a consent checkbox do not authorize private-data transmission.** Arbitrary uploads remain blocked from hosted inference unless a separately reviewed server permission approves the exact payload and destination. Built-in synthetic fixtures have a distinct authorization path.
 
-See [provider configuration](docs/LLM_PROVIDER_SETUP.md) and [deployment instructions](docs/DEPLOYMENT_READINESS.md) for exact settings and platform secrets.
+See [provider configuration](docs/LLM_PROVIDER_SETUP.md) and [deployment instructions](docs/STREAMLIT_DEPLOYMENT.md) for exact settings and platform secrets.
 
 ## Evaluation and limitations
 
@@ -159,22 +159,23 @@ The [comparative report](docs/FINAL_COMPARATIVE_EVALUATION_REPORT.md) includes c
 ## Tests
 
 ```powershell
+python -m pip install -r requirements-dev.txt
 python -m pytest -q
 python -m compileall -q app.py cloud_app.py src scripts tests
 python -m scripts.check_public_files
 ```
 
-The verified suite passed **216 tests**, including a source-only checkout without private data or fitted artifacts. Tests cover input validation, chronology, evidence integrity, metrics, model availability, provider failures, consent and Streamlit workflows. Hosted inference is measured separately from mocked provider responses in UI tests.
+The current verified suite passed **222 tests**, including a source-only checkout without private data or fitted artifacts. Tests cover input validation, chronology, evidence integrity, metrics, model availability, provider failures, consent and Streamlit workflows. Hosted inference is measured separately from mocked provider responses in UI tests.
 
 Saved evaluation artifacts deliberately refuse overwrite. Do not rerun frozen evaluations to tune models against already exposed examples.
 
 ## Deployment
 
-For Streamlit Community Cloud, select repository `HChandramania/fatakpay-assignment`, branch `main`, and entrypoint **`cloud_app.py`**. Configure provider credentials in platform secrets and set `APP_PROVISION_PUBLIC_MODELS="true"` to explicitly provision public pretrained resources before analysis.
+For Streamlit Community Cloud, select repository `HChandramania/fatakpay-assignment`, branch `main`, and entrypoint **`cloud_app.py`**. Configure provider credentials in platform secrets using [the exact TOML example](.streamlit/secrets.toml.example). Set `APP_PROVISION_PUBLIC_MODELS=true` to authorize on-demand public-model downloads. Page startup loads no classifiers; the ordinary Regex, Machine learning and LLM choices use the selected deployable engines. Profanity-only and privacy-only ML requests load only their respective model.
 
 The repository's private visibility is preserved; evaluator access must be granted by the owner. **A deployed Streamlit URL and hosted model/resource fit have not been verified.** Docker is optional.
 
-Follow the [deployment guide](docs/DEPLOYMENT_READINESS.md) for exact TOML secrets, native Python hosting and resource checks.
+Follow the [deployment guide](docs/STREAMLIT_DEPLOYMENT.md) for exact TOML secrets, native Python hosting and resource checks.
 
 ## Data protection
 
@@ -203,6 +204,6 @@ Follow the [deployment guide](docs/DEPLOYMENT_READINESS.md) for exact TOML secre
 - [Comparative evaluation](docs/FINAL_COMPARATIVE_EVALUATION_REPORT.md)
 - [Assignment requirements audit](docs/FINAL_ASSIGNMENT_REQUIREMENTS_AUDIT.md)
 - [Annotation rubric](docs/ANNOTATION_GUIDELINES_V3.md)
-- [Deployment guide](docs/DEPLOYMENT_READINESS.md)
+- [Deployment guide](docs/STREAMLIT_DEPLOYMENT.md)
 - [Source submission archive](output/release/submission_phase10.zip)
 - [Product requirements](PRD.md) and [technical requirements](TRD.md)

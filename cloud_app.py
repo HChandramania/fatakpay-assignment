@@ -1,29 +1,16 @@
-"""Community Cloud entrypoint with explicit, public-weight-only provisioning."""
+"""Community Cloud entrypoint: model downloads and loading happen only on ML demand."""
 import os
+from pathlib import Path
 import runpy
-import streamlit as st
 
-
-def enabled():
-    setting=os.environ.get('APP_PROVISION_PUBLIC_MODELS','')
-    if not setting:
-        try:setting=str(st.secrets.get('APP_PROVISION_PUBLIC_MODELS','false'))
-        except (FileNotFoundError,st.errors.StreamlitSecretNotFoundError):setting='false'
-    return setting.casefold()=='true'
-
-
-@st.cache_resource(show_spinner=False)
-def provision_public_weights():
-    # No upload or conversation is read here. Never download private fitted artifacts.
-    from scripts.setup_final_models import main
-    main()
-    return True
-
-
-if enabled():
-    with st.spinner('Provisioning public pretrained models. This can take several minutes on first start.'):
-        try:provision_public_weights()
-        except (OSError,ValueError,RuntimeError,ImportError):
-            st.error('Public model provisioning failed. Inspect host resources and setup; ML is unavailable.')
-            st.stop()
-runpy.run_path('app.py',run_name='__main__')
+os.environ.setdefault('HF_HUB_DISABLE_TELEMETRY','1')
+os.environ.setdefault('TOKENIZERS_PARALLELISM','false')
+os.environ.setdefault('OMP_NUM_THREADS','2')
+os.environ.setdefault('MKL_NUM_THREADS','2')
+previous=os.environ.get('APP_DEPLOYMENT_PROFILE')
+os.environ['APP_DEPLOYMENT_PROFILE']='community_cloud'
+try:
+    runpy.run_path(str(Path(__file__).with_name('app.py')),run_name='__main__')
+finally:
+    if previous is None:os.environ.pop('APP_DEPLOYMENT_PROFILE',None)
+    else:os.environ['APP_DEPLOYMENT_PROFILE']=previous

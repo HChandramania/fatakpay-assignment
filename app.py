@@ -4,7 +4,7 @@ import json
 import os
 from pathlib import Path
 import streamlit as st
-from src.local_settings import configuration
+from src.deployment_config import runtime_configuration
 from src.synthetic_challenges import challenges
 from src.app_service import METHODS,ENDPOINTS,parse_upload,availability,run_method,evidence_rows
 from src.partition import digest
@@ -71,15 +71,14 @@ def evaluation_tab():
 
 def main():
     try:
-        # Streamlit deployment secrets override a local .env, while real process env wins.
-        env=configuration()
-        try:
-            for k,v in st.secrets.to_dict().items():
-                if isinstance(v,str) and k.startswith(('LLM_','GROQ_','OPENROUTER_','APP_')):env[k]=v
-        except (FileNotFoundError,st.errors.StreamlitSecretNotFoundError):pass
-        env.update({k:v for k,v in os.environ.items() if k.startswith(('LLM_','GROQ_','OPENROUTER_','APP_'))})
+        try:secrets=st.secrets.to_dict()
+        except (FileNotFoundError,st.errors.StreamlitSecretNotFoundError):secrets={}
+        env=runtime_configuration(secrets)
     except (ValueError,OSError):env={}
     state=availability(env)
+    cloud_profile=env.get('APP_DEPLOYMENT_PROFILE')=='community_cloud'
+    method_names={'Regex':'phase8_rules','Machine learning':'ml_final','LLM':'llm_final'} if cloud_profile else METHODS
+    approach_names=['Compare selected Phase 10',*method_names] if cloud_profile else ['Compare all approaches','Compare selected Phase 10',*method_names]
     st.title('Collection Review')
     st.write('Review collection conversations with traceable evidence across three analysis methods.')
     analysis,evaluation,methodology=st.tabs(['Analyze conversation','Evaluation','Method & privacy'])
@@ -93,11 +92,11 @@ def main():
         st.divider()
         st.subheader('Runtime')
         st.caption('Regex: ready')
-        st.caption('Baseline TF-IDF: '+('available' if state['ml'] else 'model unavailable'))
+        if not cloud_profile:st.caption('Baseline TF-IDF: '+('available' if state['ml'] else 'model unavailable'))
         st.caption('Selected ML: local Detoxify + NLI; cached resources are verified when inference starts.')
         st.caption('LLM: '+(state['provider']+' configured' if state['llm'] else 'configuration required'))
         if state.get('model'):st.caption('Model: '+state['model'])
-        st.caption('Baseline engines remain available. Phase 10 selection: Detoxify toxicity 0.5 + local NLI; split LLM uses the explicitly configured provider/model.')
+        st.caption('Selected engines: temporal Regex, local Detoxify toxicity 0.5 + NLI, and split LLM with the configured provider/model.' if cloud_profile else 'Baseline engines remain available. Phase 10 selection: Detoxify toxicity 0.5 + local NLI; split LLM uses the explicitly configured provider/model.')
     with analysis:
         call=None
         st.info('Use synthetic data for public demonstrations. Do not upload real customer identifiers or sensitive financial information.')
@@ -121,9 +120,9 @@ def main():
                 st.session_state.pop('analysis_results',None)
                 st.session_state['consent']=False
             controls=st.columns([1.1,1])
-            with controls[0]:method=st.selectbox('Approach',['Compare all approaches','Compare selected Phase 10',*METHODS],key='approach')
+            with controls[0]:method=st.selectbox('Approach',approach_names,key='approach')
             with controls[1]:task=st.selectbox('Detection task',['All three endpoints',*ENDPOINTS],key='task')
-            methods=['rules','ml','llm'] if method=='Compare all approaches' else ['phase8_rules','ml_final','llm_final'] if method=='Compare selected Phase 10' else [METHODS[method]]
+            methods=['rules','ml','llm'] if method=='Compare all approaches' else ['phase8_rules','ml_final','llm_final'] if method=='Compare selected Phase 10' else [method_names[method]]
             endpoints=list(ENDPOINTS.values()) if task=='All three endpoints' else [ENDPOINTS[task]]
             if any(m in methods for m in ('llm','llm_final')):
                 st.checkbox('I consent to send this conversation to the configured external provider for this analysis.',key='consent')
@@ -132,7 +131,7 @@ def main():
                 st.dataframe([{'Utterance':i,'Speaker':u['speaker'],'Start (s)':u['stime'],'End (s)':u['etime'],'Text':u['text']} for i,u in enumerate(call)],hide_index=True,width='stretch')
             if st.button('Analyze conversation',type='primary',key='analyze',width='stretch'):
                 with st.spinner('Running selected approaches…'):
-                    outcomes={m:run_method(call,m,env,st.session_state.get('consent',False)) for m in methods}
+                    outcomes={m:run_method(call,m,env,st.session_state.get('consent',False),endpoints=endpoints) for m in methods}
                 st.session_state['analysis_results']=outcomes
                 st.session_state['analysis_fingerprint']=fingerprint
             outcomes=st.session_state.get('analysis_results',{}) if st.session_state.get('analysis_fingerprint')==fingerprint else {}
@@ -142,7 +141,7 @@ def main():
                 for column,m in zip(columns,methods):
                     with column:
                         with st.container(border=True):
-                            st.subheader(next(name for name,key in METHODS.items() if key==m))
+                            st.subheader(next(name for name,key in method_names.items() if key==m))
                             value=outcomes.get(m)
                             if value is None:st.info('Run analysis to include this approach.');continue
                             timing='Not run' if value.get('attempts')==0 else f"{value.get('latency_ms',0):.1f} ms"

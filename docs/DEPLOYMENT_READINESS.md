@@ -1,3 +1,10 @@
+# Current deployment instructions
+
+Use [STREAMLIT_DEPLOYMENT.md](STREAMLIT_DEPLOYMENT.md) and the tracked placeholder-only
+[Secrets TOML example](../.streamlit/secrets.toml.example) for the current Cloud runtime.
+They supersede the historical eager-provisioning, local-cache and dependency instructions
+below. No classifier/evaluation experiment or threshold change is part of this update.
+
 # Current Phase 10 publication status
 
 Source is pushed to https://github.com/HChandramania/fatakpay-assignment on main; private

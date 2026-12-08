@@ -40,7 +40,7 @@ def test_selected_comparison_widgets_and_evaluation(monkeypatch):
     from pathlib import Path
     from streamlit.testing.v1 import AppTest
     import src.final_engines as engines
-    monkeypatch.setattr(engines,'predict',lambda call,env:empty_result())
+    monkeypatch.setattr(engines,'predict',lambda call,env,endpoints=None:empty_result())
     monkeypatch.setenv('LLM_EXTERNAL_ENABLED','false')
     app=AppTest.from_file(Path('app.py').resolve(),default_timeout=40).run()
     app.selectbox(key='approach').select('Compare selected Phase 10').run()

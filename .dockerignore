@@ -3,11 +3,16 @@
 !app.py
 !src/
 !src/*.py
+!cloud_app.py
+!scripts/
+!scripts/setup_final_models.py
+!scripts/cloud_deployment_smoke.py
 !.streamlit/
 !.streamlit/config.toml
 !results/
 !results/public/
 !results/public/evaluation_v3.json
+!results/public/phase10_completion_final.json
 !results/public/release_verification.json
 !results/public/release_content_audit.json
 !results/public/llm_phase6_09.json

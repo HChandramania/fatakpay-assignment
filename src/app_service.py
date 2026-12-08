@@ -9,7 +9,6 @@ from src.audit import validate_call
 from src.partition import digest
 from src.detection_v3 import rules
 from src.detection_phase8 import rules as phase8_rules
-from src.ml_v3 import predict
 from src.llm_runtime import Settings,check_config,ProviderFailure
 from src.llm_release import infer
 from src.synthetic_challenges import challenges
@@ -86,7 +85,7 @@ def availability(env: dict) -> dict:
     return state
 
 
-def run_method(call: list[dict],method: str,env: dict,consent: bool=False,llm_sender=None) -> dict:
+def run_method(call: list[dict],method: str,env: dict,consent: bool=False,llm_sender=None,endpoints=None) -> dict:
     start=perf_counter()
     if validate_call(call):return dict(status='unavailable',error='INVALID_CALL',latency_ms=0,provider='Local')
     if method in ('llm','llm_final'):
@@ -97,10 +96,12 @@ def run_method(call: list[dict],method: str,env: dict,consent: bool=False,llm_se
             if method=='llm_final':
                 from src.llm_final_runtime import _request
                 from src.detection_v3 import empty_result
-                tasks={task:_request(call,task,settings,permission) for task in ('profanity','privacy')}
+                requested=set(endpoints) if endpoints is not None else {'agent_profanity','customer_profanity','privacy_violation'}
+                selected_tasks=[task for task,es in [('profanity',{'agent_profanity','customer_profanity'}),('privacy',{'privacy_violation'})] if requested & es]
+                tasks={task:_request(call,task,settings,permission) for task in selected_tasks}
                 result=empty_result()
                 for task,endpoints in [('profanity',('agent_profanity','customer_profanity')),('privacy',('privacy_violation',))]:
-                    output=tasks[task]
+                    output=tasks.get(task,{'status':'not_requested'})
                     for endpoint in endpoints:
                         result['labels'][endpoint]=output['result']['labels'][endpoint] if output['status']=='ok' else 'unavailable'
                         result['evidence'][endpoint]=output['result']['evidence'][endpoint] if output['status']=='ok' else []
@@ -117,8 +118,9 @@ def run_method(call: list[dict],method: str,env: dict,consent: bool=False,llm_se
         elif method=='phase8_rules':result=phase8_rules(call)
         elif method=='ml_final':
             from src.final_engines import predict as final_predict
-            result=final_predict(call,env)
+            result=final_predict(call,env,endpoints) if endpoints is not None else final_predict(call,env)
         elif method=='ml':
+            from src.ml_v3 import predict
             path,expected=model_configuration(env)
             if not path.is_file() or not expected:raise ValueError('MODEL_UNAVAILABLE')
             result=predict(call,_load_trusted_model(str(path),expected))

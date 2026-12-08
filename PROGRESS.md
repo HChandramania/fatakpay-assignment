@@ -973,3 +973,57 @@ and public JSON row fields; no findings. Exact byte-preserving Git attributes ar
 Private completion freeze records13 implementation/benchmark/evaluation/export hashes and is
 explicitly a completion freeze, not fabricated pre-evaluation attestation. Stop after final
 package synchronization/publication; no additional model/annotation/prompt optimization.
+
+
+## Streamlit Community Cloud deployment preparation - 2026-12-08
+
+Status:PASS for source preparation, clean Linux verification and synthetic inference;
+CONDITIONAL for actual hosted quota/URL verification. No previous phase restarted and no
+model experiment, threshold change, annotation correction or evaluation rewrite occurred.
+
+Verified entrypoint cloud_app.py; choose Python3.13 in Cloud Advanced settings. Exact
+production pins and Linux wheels checked against PyPI/PyTorch. Linux explicitly uses
+PyTorch2.15.0+cpu; CUDA/NVIDIA and rejected sentence-transformer packages are absent.
+Test/historical tooling is separate in requirements-dev.txt. Native bool/number TOML
+Secrets are normalized; Cloud forces private hosted processing off even if misconfigured.
+
+Provisioning downloads fixed public resources only on authorized ML demand. Page startup
+loads no classifiers. Detoxify and NLI each have one st.cache_resource entry. Task-specific
+ML requests skip the other model. The six-label offline Detoxify loader uses the original
+prediction method; its scores matched the old loader exactly (maximum absolute delta0.0)
+on the synthetic deployment parity check. NLI revision/hypotheses and both model thresholds
+are unchanged. No required selected resource relies on a local owner cache, Windows path,
+private joblib or corpus. Cloud standard approach choices map to the selected engines;
+native baseline tooling remains available. No required method silently falls back.
+
+Actual verification:
+- Full regression222 passed,0 failed/skipped in28.33s.
+- Final Cloud/Secrets checks8 passed in11.46s (earlier targeted12 passed in9.64s).
+- compileall app.py/cloud_app.py/src/scripts/tests passed.
+- Clean Debian Bookworm/Python3.13.18 image installed production dependencies; pip check
+  passed.64 audited runtime source files, no .env/private data/joblibs/model caches copied.
+- Source-only UI startup1.880s,no Torch import and0 model files written before analysis.
+- Actual Streamlit HTTP health from cloud_app.py returned200/ok.
+- Fresh public-model download/load/first-ML189.964s in4GiB; process peak RSS1304.16MiB.
+- Cached-resource run passed at2GiB (captured subprocess exit0), peak RSS1271.11MiB,
+  first ML9.169s including construction, same-process cached ML1.054s. Cache identities match.
+- Regex,selected ML and genuine split OpenRouter GPT4.1-mini all returned absent Agent/
+  Customer profanity and present privacy on one exact built-in synthetic fixture.
+- Live LLM2 first-attempt validated task requests,3.296s combined,716 input+61 output=
+  777 observed tokens, estimated USD.000384 at configured rates. Private external calls0.
+- No-consent and modified-upload blocks verified; no rejected model imported/loaded.
+-33 protected report/evaluation/prompt/detection files match entry hashes; thresholds and
+  profanity aggregation AST also match. Frozen PDFs/archives were not regenerated.
+
+Initial harness relative-path failure was corrected before inference. A parity-check
+list subtraction mistake was corrected to compare NumPy arrays; no predictor changed.
+PowerShell reports native stderr warnings as errors in the live wrapper despite complete
+successful result JSON; the later captured subprocess returned0. These are not provider
+fallbacks or fabricated classification results.
+
+Resource observations are smoke results, not new benchmark/SLA claims. Streamlit documents
+variable690MB-2.7GB memory quotas; the lower quota is below measured all-endpoint ML needs.
+Fresh provisioning under2GiB, long/concurrent workloads and an actual Cloud deployed URL
+remain unverified. Docker was used for Linux verification only, not required for deployment.
+Exact current instructions:docs/STREAMLIT_DEPLOYMENT.md and .streamlit/secrets.toml.example.
+README remains project-focused. Deployment-specific fixes are prepared for commit/push.
