@@ -174,7 +174,6 @@ def main():
         st.subheader('Evidence first, uncertainty visible')
         st.write('Name-only confirmation is insufficient. A relevant identity response needs explicit or contextual acceptance. Clear acknowledgement before disclosure in the same utterance counts; later verification never erases an earlier violation.')
         st.write('Regex uses patterns. Baseline ML uses frozen word and character TF-IDF. Selected Phase 10 ML uses local Detoxify toxicity and pretrained NLI events. LLM uses genuine structured provider inference; failures never fall back to another approach.')
-        st.warning('ML recall is limited. Development labels are weakly supervised. This prototype is not legal certification or an automated enforcement decision.')
         st.subheader('Privacy controls')
         st.write('No conversation persistence, content logging or shared result cache. Clearing the conversation removes application session results. Streamlit temporarily holds uploads in server memory. Keys remain server-side. External consent is off for each new conversation.')
         st.caption('Public deployments should use synthetic fixtures. Selected ML requires cached public pretrained resources. Private baseline artifacts require approved provisioning and remain excluded from the repository.')
